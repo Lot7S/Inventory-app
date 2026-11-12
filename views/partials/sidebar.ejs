@@ -1,0 +1,96 @@
+<input
+  class="sidebar-toggle-control"
+  type="checkbox"
+  id="sidebar-toggle"
+  aria-label="Toggle dashboard navigation"
+  aria-controls="dashboard-sidebar"
+/>
+<aside class="app-sidebar" id="dashboard-sidebar" aria-label="ShopHelp sidebar">
+  <label class="sidebar-mobile-close" for="sidebar-toggle" aria-hidden="true"
+    ><i class="fa-solid fa-xmark"></i
+  ></label>
+  <a class="sidebar-brand" href="/dashboard" aria-label="shopHelp dashboard">
+    <i class="fa-solid fa-thumbs-up" aria-hidden="true"></i>
+    <span>shopHelp</span>
+  </a>
+
+  <section class="sidebar-profile" aria-label="Signed-in profile">
+    <div
+      class="sidebar-avatar"
+      role="img"
+      aria-label="Default cartoon profile avatar"
+    >
+      <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+        <circle cx="40" cy="40" r="40" fill="#F4E3E8" />
+        <path d="M9 80c2-17 13-27 31-27s29 10 31 27" fill="#B5B9F0" />
+        <path d="M33 45h14v14H33z" fill="#D99970" />
+        <ellipse cx="40" cy="34" rx="16" ry="19" fill="#E9B18D" />
+        <path
+          d="M24 33c-1-16 7-24 18-24 12 0 19 9 17 24l-4-4-2-9c-8 5-16 6-26 5l-1 8z"
+          fill="#33282B"
+        />
+        <path
+          d="M30 33c2 1 4 1 6 0m8 0c2 1 4 1 6 0"
+          fill="none"
+          stroke="#33282B"
+          stroke-linecap="round"
+          stroke-width="2"
+        />
+        <circle cx="35" cy="37" r="1.5" fill="#33282B" />
+        <circle cx="46" cy="37" r="1.5" fill="#33282B" />
+        <path
+          d="M36 45c2 2 6 2 8 0"
+          fill="none"
+          stroke="#A75D58"
+          stroke-linecap="round"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+    <span class="sidebar-profile-name">Hulk Banner</span>
+    <span class="sidebar-profile-email">hulk.banner@example.com</span>
+  </section>
+
+  <nav class="sidebar-navigation" aria-label="Dashboard navigation">
+    <div class="sidebar-primary-links">
+      <a class="sidebar-link is-active" href="/dashboard" aria-current="page">
+        <i class="fa-solid fa-table-columns" aria-hidden="true"></i
+        ><span>Dashboard</span>
+      </a>
+      <a class="sidebar-link" href="/inventory">
+        <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i
+        ><span>Inventory</span>
+      </a>
+      <a class="sidebar-link" href="/orders">
+        <i class="fa-solid fa-receipt" aria-hidden="true"></i
+        ><span>Orders</span>
+      </a>
+      <a class="sidebar-link" href="/purchases">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i
+        ><span>Purchase</span>
+      </a>
+      <a class="sidebar-link" href="/reports">
+        <i class="fa-solid fa-chart-pie" aria-hidden="true"></i
+        ><span>Reporting</span>
+      </a>
+    </div>
+
+    <div class="sidebar-utility-links">
+      <a class="sidebar-link" href="/support">
+        <i class="fa-solid fa-circle-question" aria-hidden="true"></i
+        ><span>Support</span>
+      </a>
+      <a class="sidebar-link" href="/settings">
+        <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a class="sidebar-link sidebar-logout" href="/logout">
+      <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i
+      ><span>Log out</span>
+    </a>
+  </div>
+</aside>
+<label class="sidebar-backdrop" for="sidebar-toggle" aria-hidden="true"></label>

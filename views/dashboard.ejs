@@ -1,0 +1,373 @@
+<%- include("partials/header") %> <%- include("partials/sidebar") %>
+
+<main class="dashboard-page">
+  <header class="dashboard-topbar">
+    <div class="dashboard-heading-row">
+      <label
+        class="dashboard-mobile-menu"
+        for="sidebar-toggle"
+        aria-hidden="true"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </label>
+      <div class="dashboard-welcome">
+        <p class="dashboard-overline">Business overview</p>
+        <h1>Welcome, Hulk <span aria-hidden="true">✦</span></h1>
+        <p class="dashboard-welcome-copy">
+          Here’s what’s happening with your business.
+        </p>
+      </div>
+    </div>
+
+    <div class="dashboard-toolbar">
+      <div class="dashboard-search" role="search">
+        <label class="dashboard-visually-hidden" for="dashboard-search"
+          >Search</label
+        >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          id="dashboard-search"
+          type="search"
+          placeholder="Search anything..."
+        />
+      </div>
+
+      <div
+        class="dashboard-theme-toggle"
+        role="group"
+        aria-label="Theme appearance"
+      >
+        <button
+          class="theme-option theme-option-active"
+          type="button"
+          aria-pressed="true"
+          aria-label="Light mode"
+        >
+          <i class="fa-regular fa-sun" aria-hidden="true"></i>
+        </button>
+        <button
+          class="theme-option"
+          type="button"
+          aria-pressed="false"
+          aria-label="Dark mode"
+        >
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <details class="dashboard-notification">
+        <summary aria-label="Notifications, 3 unread">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <span class="notification-count">3</span>
+        </summary>
+        <div class="notification-panel">
+          <div class="notification-panel-heading">
+            <div><strong>Notifications</strong><span>3 updates</span></div>
+            <span class="notification-live-dot" aria-hidden="true"></span>
+          </div>
+          <article class="notification-item">
+            <span class="notification-item-icon notification-warning"
+              ><i
+                class="fa-solid fa-triangle-exclamation"
+                aria-hidden="true"
+              ></i
+            ></span>
+            <div>
+              <strong>Low stock alert</strong>
+              <p>12 products need a restock review.</p>
+              <small>10 minutes ago</small>
+            </div>
+          </article>
+          <article class="notification-item">
+            <span class="notification-item-icon notification-order"
+              ><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i
+            ></span>
+            <div>
+              <strong>New orders received</strong>
+              <p>There are 8 orders to review.</p>
+              <small>1 hour ago</small>
+            </div>
+          </article>
+          <article class="notification-item">
+            <span class="notification-item-icon notification-report"
+              ><i class="fa-solid fa-chart-line" aria-hidden="true"></i
+            ></span>
+            <div>
+              <strong>Monthly report ready</strong>
+              <p>Your latest sales summary is available.</p>
+              <small>Yesterday</small>
+            </div>
+          </article>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <section class="dashboard-overview" aria-labelledby="overview-title">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="dashboard-overline">At a glance</p>
+        <h2 id="overview-title">Overview</h2>
+      </div>
+      <span class="dashboard-sample-label">Sample data</span>
+    </div>
+
+    <div class="overview-card-grid">
+      <article class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-card-icon products-icon"
+            ><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span
+          ><span class="overview-card-caption">All catalog items</span>
+        </div>
+        <p class="overview-card-label">Total products</p>
+        <p class="overview-card-value">1,248</p>
+        <p class="overview-card-foot">Products in your catalog</p>
+      </article>
+      <article class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-card-icon orders-icon"
+            ><i class="fa-solid fa-receipt" aria-hidden="true"></i></span
+          ><span class="overview-card-caption">This month</span>
+        </div>
+        <p class="overview-card-label">Orders</p>
+        <p class="overview-card-value">186</p>
+        <p class="overview-card-foot">Orders received</p>
+      </article>
+      <article class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-card-icon stock-icon"
+            ><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span
+          ><span class="overview-card-caption">Ready to sell</span>
+        </div>
+        <p class="overview-card-label">Stock available</p>
+        <p class="overview-card-value">1,056</p>
+        <p class="overview-card-foot">Units currently available</p>
+      </article>
+      <article class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-card-icon out-icon"
+            ><i
+              class="fa-solid fa-circle-exclamation"
+              aria-hidden="true"
+            ></i></span
+          ><span class="overview-card-caption">Needs attention</span>
+        </div>
+        <p class="overview-card-label">Out of stock</p>
+        <p class="overview-card-value">12</p>
+        <p class="overview-card-foot">Products to replenish</p>
+      </article>
+    </div>
+  </section>
+
+  <section
+    class="dashboard-secondary-grid"
+    aria-label="Customers and inventory mix"
+  >
+    <article class="dashboard-panel customer-panel">
+      <div class="dashboard-panel-heading">
+        <div>
+          <p class="dashboard-overline">Your community</p>
+          <h2>Total customers</h2>
+        </div>
+        <span class="panel-heading-icon"
+          ><i class="fa-solid fa-users" aria-hidden="true"></i
+        ></span>
+      </div>
+      <p class="customer-total">426</p>
+      <p class="dashboard-panel-copy">Customers in your directory</p>
+      <div class="customer-panel-footer">
+        <span class="customer-avatar-stack" aria-hidden="true"
+          ><i>J</i><i>M</i><i>A</i><i>+</i></span
+        ><span>Customers who shop with you</span>
+      </div>
+    </article>
+
+    <article class="dashboard-panel inventory-mix-panel">
+      <div class="dashboard-panel-heading">
+        <div>
+          <p class="dashboard-overline">Product movement</p>
+          <h2>Inventory overview</h2>
+        </div>
+        <span class="panel-heading-icon"
+          ><i class="fa-solid fa-chart-pie" aria-hidden="true"></i
+        ></span>
+      </div>
+      <div class="inventory-mix-content">
+        <div
+          class="inventory-donut"
+          role="img"
+          aria-label="68 percent sold units and 32 percent available units"
+        >
+          <div><strong>3,296</strong><span>Total units</span></div>
+        </div>
+        <div class="inventory-legend">
+          <div>
+            <span class="legend-label"
+              ><i class="legend-dot sold-dot"></i>Sold units</span
+            ><strong>2,240 <small>68%</small></strong>
+          </div>
+          <div>
+            <span class="legend-label"
+              ><i class="legend-dot available-dot"></i>Available units</span
+            ><strong>1,056 <small>32%</small></strong>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="dashboard-analytics-grid" aria-label="Profit and store sales">
+    <article class="dashboard-panel profit-panel">
+      <div class="dashboard-panel-heading profit-heading">
+        <div>
+          <p class="dashboard-overline">Performance</p>
+          <h2>Expenses vs. profit</h2>
+          <p class="dashboard-panel-copy">
+            A six-month snapshot of your business
+          </p>
+        </div>
+        <button class="chart-period-button" type="button">
+          Last 6 months
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="profit-summary">
+        <div>
+          <span class="chart-legend profit-legend"></span><span>Profit</span
+          ><strong>56,420</strong>
+        </div>
+        <div>
+          <span class="chart-legend expense-legend"></span><span>Expenses</span
+          ><strong>34,180</strong>
+        </div>
+      </div>
+      <div class="profit-chart-wrap">
+        <svg
+          class="profit-chart"
+          viewBox="0 0 720 280"
+          role="img"
+          aria-label="Sample line chart comparing expenses and profit from June through November"
+        >
+          <g class="chart-grid-lines">
+            <line x1="55" y1="35" x2="700" y2="35" />
+            <line x1="55" y1="85" x2="700" y2="85" />
+            <line x1="55" y1="135" x2="700" y2="135" />
+            <line x1="55" y1="185" x2="700" y2="185" />
+            <line x1="55" y1="235" x2="700" y2="235" />
+          </g>
+          <g class="chart-y-labels">
+            <text x="0" y="39">60k</text>
+            <text x="0" y="89">45k</text>
+            <text x="0" y="139">30k</text>
+            <text x="0" y="189">15k</text>
+            <text x="0" y="239">0</text>
+          </g>
+          <path
+            class="profit-area"
+            d="M65 155 L185 135 L305 145 L425 100 L545 78 L675 48 L675 235 L65 235 Z"
+          />
+          <path
+            class="profit-line"
+            d="M65 155 L185 135 L305 145 L425 100 L545 78 L675 48"
+          />
+          <path
+            class="expense-line"
+            d="M65 178 L185 170 L305 174 L425 150 L545 136 L675 120"
+          />
+          <g class="profit-points">
+            <circle cx="65" cy="155" r="4" />
+            <circle cx="185" cy="135" r="4" />
+            <circle cx="305" cy="145" r="4" />
+            <circle cx="425" cy="100" r="4" />
+            <circle cx="545" cy="78" r="4" />
+            <circle cx="675" cy="48" r="4" />
+          </g>
+          <g class="chart-x-labels">
+            <text x="65" y="265">Jun</text>
+            <text x="185" y="265">Jul</text>
+            <text x="305" y="265">Aug</text>
+            <text x="425" y="265">Sep</text>
+            <text x="545" y="265">Oct</text>
+            <text x="675" y="265">Nov</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <article class="dashboard-panel store-sales-panel">
+      <div class="dashboard-panel-heading">
+        <div>
+          <p class="dashboard-overline">Locations</p>
+          <h2>Top stores by sales</h2>
+        </div>
+        <button
+          class="more-button"
+          type="button"
+          aria-label="More store sales options"
+        >
+          <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+        </button>
+      </div>
+      <ol class="store-sales-list">
+        <li>
+          <div class="store-row">
+            <span>Gateway Street</span><strong>142</strong>
+          </div>
+          <div class="store-progress"><i style="width: 100%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Rustic Street</span><strong>121</strong>
+          </div>
+          <div class="store-progress"><i style="width: 85%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Velvet Vine</span><strong>98</strong>
+          </div>
+          <div class="store-progress"><i style="width: 69%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>View Harbor</span><strong>88</strong>
+          </div>
+          <div class="store-progress"><i style="width: 62%"></i></div>
+        </li>
+        <li>
+          <div class="store-row"><span>Maple Row</span><strong>73</strong></div>
+          <div class="store-progress"><i style="width: 51%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Cedar Market</span><strong>65</strong>
+          </div>
+          <div class="store-progress"><i style="width: 46%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Amber Lane</span><strong>57</strong>
+          </div>
+          <div class="store-progress"><i style="width: 40%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Harbor Point</span><strong>49</strong>
+          </div>
+          <div class="store-progress"><i style="width: 35%"></i></div>
+        </li>
+        <li>
+          <div class="store-row"><span>Riverwalk</span><strong>42</strong></div>
+          <div class="store-progress"><i style="width: 30%"></i></div>
+        </li>
+        <li>
+          <div class="store-row">
+            <span>Palm Court</span><strong>31</strong>
+          </div>
+          <div class="store-progress"><i style="width: 22%"></i></div>
+        </li>
+      </ol>
+      <p class="store-sales-caption">Sample sales by location</p>
+    </article>
+  </section>
+</main>
+<%- include("partials/footer") %>
