@@ -1,0 +1,138 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page inventory-defaults-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/inventory-defaults" aria-current="page">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content inventory-defaults-content" aria-labelledby="inventory-defaults-title">
+      <div class="settings-content-heading">
+        <div>
+          <h2 id="inventory-defaults-title">Inventory Defaults</h2>
+          <p>Applied to every new item you add.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-boxes-stacked"></i>
+        </span>
+      </div>
+
+      <form class="inventory-defaults-form">
+        <div class="inventory-default-fields-grid">
+          <div class="settings-field">
+            <label for="default-units">Default Units</label>
+            <select id="default-units" name="defaultUnits">
+              <option value="pieces" selected>Pieces</option>
+              <option value="units">Units</option>
+              <option value="items">Items</option>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="grams">Grams (g)</option>
+              <option value="litres">Litres (L)</option>
+              <option value="metres">Metres (m)</option>
+              <option value="boxes">Boxes</option>
+              <option value="packs">Packs</option>
+            </select>
+          </div>
+
+          <div class="settings-field">
+            <label for="default-low-stock">Low Stock Threshold</label>
+            <input id="default-low-stock" name="lowStockThreshold" type="number" min="0" step="1" value="5" inputmode="numeric" />
+            <small>Get an alert when an item reaches this quantity.</small>
+          </div>
+
+          <div class="settings-field">
+            <label for="sku-prefix">SKU Prefix</label>
+            <input id="sku-prefix" name="skuPrefix" type="text" placeholder="e.g. SHOP" autocomplete="off" />
+            <small>Added to the start of automatically generated SKUs.</small>
+          </div>
+
+          <div class="settings-field">
+            <label for="default-sort-order">Default Sort Order</label>
+            <select id="default-sort-order" name="defaultSortOrder">
+              <option value="name-asc" selected>Name (A to Z)</option>
+              <option value="name-desc">Name (Z to A)</option>
+              <option value="newest">Date added (newest first)</option>
+              <option value="oldest">Date added (oldest first)</option>
+              <option value="sku-asc">SKU (A to Z)</option>
+              <option value="stock-low">Stock quantity (low to high)</option>
+              <option value="stock-high">Stock quantity (high to low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inventory-default-option">
+          <label class="inventory-checkbox-label" for="auto-generate-skus">
+            <input id="auto-generate-skus" name="autoGenerateSkus" type="checkbox" checked />
+            <span class="inventory-checkbox-copy">
+              <strong>Auto-generate SKUs</strong>
+              <small>Creates a SKU automatically when a new item is added.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="inventory-barcode-section">
+          <div class="inventory-barcode-heading">
+            <h3>Barcode format</h3>
+            <p>Used when printing item labels.</p>
+          </div>
+          <div class="settings-field inventory-barcode-field">
+            <label class="settings-visually-hidden" for="barcode-format">Choose a barcode format</label>
+            <select id="barcode-format" name="barcodeFormat">
+              <option value="code128" selected>Code 128</option>
+              <option value="ean13">EAN-13</option>
+              <option value="upca">UPC-A</option>
+              <option value="code39">Code 39</option>
+              <option value="qr">QR Code</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-form-actions inventory-default-actions">
+          <button class="settings-save-button" type="button">Save changes</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

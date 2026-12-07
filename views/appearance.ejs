@@ -1,0 +1,208 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page appearance-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/appearance" aria-current="page">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content appearance-content" aria-labelledby="appearance-title">
+      <div class="settings-content-heading">
+        <div>
+          <h2 id="appearance-title">Appearance</h2>
+          <p>Make the app look the way you like.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-palette"></i>
+        </span>
+      </div>
+
+      <form class="appearance-form">
+        <fieldset class="appearance-theme-section">
+          <legend>Theme</legend>
+          <div class="appearance-theme-options">
+            <label class="appearance-theme-card">
+              <input type="radio" name="theme" value="light" checked />
+              <span class="appearance-radio-control" aria-hidden="true"></span>
+              <span class="appearance-theme-label">Light</span>
+            </label>
+            <label class="appearance-theme-card">
+              <input type="radio" name="theme" value="dark" />
+              <span class="appearance-radio-control" aria-hidden="true"></span>
+              <span class="appearance-theme-label">Dark</span>
+            </label>
+            <label class="appearance-theme-card">
+              <input type="radio" name="theme" value="system" />
+              <span class="appearance-radio-control" aria-hidden="true"></span>
+              <span class="appearance-theme-label">System</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="appearance-display-fields">
+          <div class="settings-field">
+            <label for="items-per-page">Items per page</label>
+            <select id="items-per-page" name="itemsPerPage">
+              <option value="1">1 item</option>
+              <option value="2">2 items</option>
+              <option value="3">3 items</option>
+              <option value="4">4 items</option>
+              <option value="5">5 items</option>
+              <option value="6">6 items</option>
+              <option value="7">7 items</option>
+              <option value="8">8 items</option>
+              <option value="9">9 items</option>
+              <option value="10" selected>10 items</option>
+              <option value="11">11 items</option>
+              <option value="12">12 items</option>
+              <option value="13">13 items</option>
+              <option value="14">14 items</option>
+              <option value="15">15 items</option>
+              <option value="16">16 items</option>
+              <option value="17">17 items</option>
+              <option value="18">18 items</option>
+              <option value="19">19 items</option>
+              <option value="20">20 items</option>
+              <option value="21">21 items</option>
+              <option value="22">22 items</option>
+              <option value="23">23 items</option>
+              <option value="24">24 items</option>
+              <option value="25">25 items</option>
+              <option value="26">26 items</option>
+              <option value="27">27 items</option>
+              <option value="28">28 items</option>
+              <option value="29">29 items</option>
+              <option value="30">30 items</option>
+              <option value="31">31 items</option>
+              <option value="32">32 items</option>
+              <option value="33">33 items</option>
+              <option value="34">34 items</option>
+              <option value="35">35 items</option>
+              <option value="36">36 items</option>
+              <option value="37">37 items</option>
+              <option value="38">38 items</option>
+              <option value="39">39 items</option>
+              <option value="40">40 items</option>
+              <option value="41">41 items</option>
+              <option value="42">42 items</option>
+              <option value="43">43 items</option>
+              <option value="44">44 items</option>
+              <option value="45">45 items</option>
+              <option value="46">46 items</option>
+              <option value="47">47 items</option>
+              <option value="48">48 items</option>
+              <option value="49">49 items</option>
+              <option value="50">50 items</option>
+              <option value="51">51 items</option>
+              <option value="52">52 items</option>
+              <option value="53">53 items</option>
+              <option value="54">54 items</option>
+              <option value="55">55 items</option>
+              <option value="56">56 items</option>
+              <option value="57">57 items</option>
+              <option value="58">58 items</option>
+              <option value="59">59 items</option>
+              <option value="60">60 items</option>
+              <option value="61">61 items</option>
+              <option value="62">62 items</option>
+              <option value="63">63 items</option>
+              <option value="64">64 items</option>
+              <option value="65">65 items</option>
+              <option value="66">66 items</option>
+              <option value="67">67 items</option>
+              <option value="68">68 items</option>
+              <option value="69">69 items</option>
+              <option value="70">70 items</option>
+              <option value="71">71 items</option>
+              <option value="72">72 items</option>
+              <option value="73">73 items</option>
+              <option value="74">74 items</option>
+              <option value="75">75 items</option>
+              <option value="76">76 items</option>
+              <option value="77">77 items</option>
+              <option value="78">78 items</option>
+              <option value="79">79 items</option>
+              <option value="80">80 items</option>
+              <option value="81">81 items</option>
+              <option value="82">82 items</option>
+              <option value="83">83 items</option>
+              <option value="84">84 items</option>
+              <option value="85">85 items</option>
+              <option value="86">86 items</option>
+              <option value="87">87 items</option>
+              <option value="88">88 items</option>
+              <option value="89">89 items</option>
+              <option value="90">90 items</option>
+              <option value="91">91 items</option>
+              <option value="92">92 items</option>
+              <option value="93">93 items</option>
+              <option value="94">94 items</option>
+              <option value="95">95 items</option>
+              <option value="96">96 items</option>
+              <option value="97">97 items</option>
+              <option value="98">98 items</option>
+              <option value="99">99 items</option>
+              <option value="100">100 items</option>
+            </select>
+          </div>
+
+          <div class="settings-field">
+            <label for="appearance-sort-order">Default sort</label>
+            <select id="appearance-sort-order" name="defaultSortOrder">
+              <option value="name-asc" selected>Name (A to Z)</option>
+              <option value="name-desc">Name (Z to A)</option>
+              <option value="date-newest">Date added (newest first)</option>
+              <option value="date-oldest">Date added (oldest first)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-form-actions appearance-actions">
+          <button class="settings-save-button" type="button">Save changes</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

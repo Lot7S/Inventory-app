@@ -1,0 +1,124 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "purchases" }) %>
+
+<main class="dashboard-page new-purchase-order-page">
+  <header class="new-purchase-order-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <a class="new-purchase-order-back-link" href="/purchases">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Purchase Orders</span>
+      </a>
+      <h1>New Purchase Order</h1>
+      <p>Add the supplier and the items you are ordering.</p>
+    </div>
+  </header>
+
+  <form class="new-purchase-order-form">
+    <section class="new-purchase-order-section" aria-labelledby="purchase-order-details-title">
+      <div class="new-purchase-order-section-heading">
+        <h2 id="purchase-order-details-title">Purchase details</h2>
+      </div>
+      <div class="new-purchase-order-details-grid">
+        <div class="new-purchase-order-field">
+          <label for="purchase-supplier">Supplier</label>
+          <select id="purchase-supplier" name="supplier">
+            <option value="" disabled selected>Select a supplier</option>
+            <option>Supplier A</option>
+            <option>Supplier B</option>
+            <option>Supplier C</option>
+            <option>Supplier D</option>
+          </select>
+        </div>
+        <div class="new-purchase-order-field">
+          <label for="purchase-order-date">Order date</label>
+          <input id="purchase-order-date" name="orderDate" type="date" value="2026-12-06">
+        </div>
+        <div class="new-purchase-order-field">
+          <label for="purchase-expected-date">Expected delivery</label>
+          <input id="purchase-expected-date" name="expectedDelivery" type="date" value="2026-12-13">
+        </div>
+        <button class="new-purchase-supplier-button" type="button">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>New Supplier</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="new-purchase-order-section new-purchase-items-section" aria-labelledby="purchase-items-title">
+      <div class="new-purchase-order-section-heading">
+        <div>
+          <h2 id="purchase-items-title">Items</h2>
+          <p>Add the products and quantities you want to order from this supplier.</p>
+        </div>
+      </div>
+      <div class="new-purchase-items-table-wrap">
+        <table class="new-purchase-items-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Current stock</th>
+              <th scope="col">Quantity to order</th>
+              <th scope="col">Unit cost</th>
+              <th scope="col">Total</th>
+              <th scope="col"><span class="new-purchase-visually-hidden">Remove item</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Item"><span class="new-purchase-product-name">Wireless Headphones</span><small>ELC-1024</small></td>
+              <td data-label="Current stock">42 units</td>
+              <td data-label="Quantity to order"><input type="number" min="1" value="20" inputmode="numeric" aria-label="Wireless Headphones quantity to order"></td>
+              <td data-label="Unit cost">₦31,000</td>
+              <td data-label="Total"><strong>₦620,000</strong></td>
+              <td data-label="Remove"><button class="new-purchase-remove-button" type="button">Remove</button></td>
+            </tr>
+            <tr>
+              <td data-label="Item"><span class="new-purchase-product-name">Wireless Mouse</span><small>ELC-1032</small></td>
+              <td data-label="Current stock">26 units</td>
+              <td data-label="Quantity to order"><input type="number" min="1" value="30" inputmode="numeric" aria-label="Wireless Mouse quantity to order"></td>
+              <td data-label="Unit cost">₦11,000</td>
+              <td data-label="Total"><strong>₦330,000</strong></td>
+              <td data-label="Remove"><button class="new-purchase-remove-button" type="button">Remove</button></td>
+            </tr>
+            <tr>
+              <td data-label="Item"><span class="new-purchase-product-name">Golden Rice, 5 kg</span><small>GRC-2041</small></td>
+              <td data-label="Current stock">8 units</td>
+              <td data-label="Quantity to order"><input type="number" min="1" value="40" inputmode="numeric" aria-label="Golden Rice quantity to order"></td>
+              <td data-label="Unit cost">₦8,000</td>
+              <td data-label="Total"><strong>₦320,000</strong></td>
+              <td data-label="Remove"><button class="new-purchase-remove-button" type="button">Remove</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="new-purchase-add-item-button" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Add item</span>
+      </button>
+    </section>
+
+    <section class="new-purchase-order-checkout" aria-label="Supplier notes and purchase totals">
+      <div class="new-purchase-notes-field">
+        <label for="purchase-supplier-notes">Notes to supplier <small>(optional)</small></label>
+        <textarea id="purchase-supplier-notes" name="supplierNotes" rows="4" placeholder="Add delivery instructions or other details for the supplier"></textarea>
+      </div>
+      <div class="new-purchase-totals">
+        <div><span>Subtotal</span><strong>₦1,270,000</strong></div>
+        <div><span>Tax</span><strong>₦0</strong></div>
+        <div><span>Shipping</span><strong>₦15,000</strong></div>
+        <div class="new-purchase-grand-total"><span>Total</span><strong>₦1,285,000</strong></div>
+      </div>
+    </section>
+
+    <div class="new-purchase-order-actions">
+      <button class="new-purchase-send-button" type="button">Send to Supplier</button>
+      <button class="new-purchase-draft-button" type="button">Save as Draft</button>
+      <a class="new-purchase-cancel-button" href="/purchases">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>

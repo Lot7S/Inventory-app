@@ -1,0 +1,202 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "inventory" }) %>
+
+<main class="dashboard-page inventory-page">
+  <header class="inventory-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="inventory-page-heading">
+      <p class="dashboard-overline">Product management</p>
+      <h1>Inventory</h1>
+      <p class="inventory-page-description">Manage products, stock levels, and product details.</p>
+    </div>
+    <div class="inventory-page-actions">
+      <button class="inventory-import-button" type="button">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M4 12.5v4h12v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>Import</span>
+      </button>
+      <button class="inventory-export-button" type="button">
+        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        <span>Export</span>
+      </button>
+      <a class="inventory-add-product-button" href="/addItem">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Add item</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="inventory-summary-grid" aria-label="Inventory summary">
+    <article class="inventory-summary-card">
+      <span class="inventory-summary-icon products-summary-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>
+      <div><p>Total items</p><strong>1,248</strong></div>
+    </article>
+    <article class="inventory-summary-card">
+      <span class="inventory-summary-icon low-summary-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+      <div><p>Low stock</p><strong>18</strong></div>
+    </article>
+    <article class="inventory-summary-card">
+      <span class="inventory-summary-icon out-summary-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></span>
+      <div><p>Out of stock</p><strong>7</strong></div>
+    </article>
+    <article class="inventory-summary-card">
+      <span class="inventory-summary-icon value-summary-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+      <div><p>Stock value</p><strong>₦18.6m</strong></div>
+    </article>
+  </section>
+
+  <section class="inventory-toolbar-panel" aria-label="Inventory search and filters">
+    <label class="inventory-search-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="inventory-visually-hidden">Search products</span>
+      <input type="search" placeholder="Search products by name or SKU" />
+    </label>
+
+    <label class="inventory-filter-field">
+      <span class="inventory-visually-hidden">Filter by category</span>
+      <select name="categoryFilter">
+        <option value="all" selected>All categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="groceries">Groceries</option>
+        <option value="stationery">Stationery</option>
+      </select>
+    </label>
+
+    <label class="inventory-filter-field">
+      <span class="inventory-visually-hidden">Filter by stock status</span>
+      <select name="stockFilter">
+        <option value="all" selected>All stock</option>
+        <option value="in-stock">In stock</option>
+        <option value="low-stock">Low stock</option>
+        <option value="out-of-stock">Out of stock</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="inventory-table-panel" aria-labelledby="inventory-products-title">
+    <div class="inventory-table-heading">
+      <div>
+        <h2 id="inventory-products-title">Products</h2>
+        <p>Showing sample items in your catalog</p>
+      </div>
+    </div>
+
+    <div class="inventory-table-wrap">
+      <table class="inventory-products-table">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Category</th>
+            <th scope="col">SKU</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Reorder at</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Supplier</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="inventory-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Product">
+              <div class="inventory-product-name">
+                <span class="inventory-product-icon product-electronics"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span>
+                <span><strong>Wireless Headphones</strong><small>Audio accessory</small></span>
+              </div>
+            </td>
+            <td data-label="Category">Electronics</td>
+            <td data-label="SKU">ELC-1024</td>
+            <td data-label="Stock"><strong>42</strong> units</td>
+            <td data-label="Reorder at"><strong>10</strong> units</td>
+            <td data-label="Unit price">₦45,000</td>
+            <td data-label="Supplier">Supplier A</td>
+            <td data-label="Status"><span class="inventory-status in-stock-status">In stock</span></td>
+            <td data-label="Actions"><a class="inventory-row-view" href="/view/wireless-headphones" aria-label="View Wireless Headphones">View</a></td>
+          </tr>
+
+          <tr>
+            <td data-label="Product">
+              <div class="inventory-product-name">
+                <span class="inventory-product-icon product-grocery"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+                <span><strong>Golden Rice, 5 kg</strong><small>Pantry staple</small></span>
+              </div>
+            </td>
+            <td data-label="Category">Groceries</td>
+            <td data-label="SKU">GRC-2041</td>
+            <td data-label="Stock"><strong>8</strong> units</td>
+            <td data-label="Reorder at"><strong>12</strong> units</td>
+            <td data-label="Unit price">₦12,500</td>
+            <td data-label="Supplier">Supplier B</td>
+            <td data-label="Status"><span class="inventory-status low-stock-status">Low stock</span></td>
+            <td data-label="Actions"><a class="inventory-row-view" href="/view/golden-rice-5kg" aria-label="View Golden Rice">View</a></td>
+          </tr>
+
+          <tr>
+            <td data-label="Product">
+              <div class="inventory-product-name">
+                <span class="inventory-product-icon product-stationery"><i class="fa-solid fa-pen" aria-hidden="true"></i></span>
+                <span><strong>Hardcover Notebook</strong><small>A5 ruled notebook</small></span>
+              </div>
+            </td>
+            <td data-label="Category">Stationery</td>
+            <td data-label="SKU">STN-3018</td>
+            <td data-label="Stock"><strong>0</strong> units</td>
+            <td data-label="Reorder at"><strong>6</strong> units</td>
+            <td data-label="Unit price">₦3,200</td>
+            <td data-label="Supplier">Supplier A</td>
+            <td data-label="Status"><span class="inventory-status out-of-stock-status">Out of stock</span></td>
+            <td data-label="Actions"><a class="inventory-row-view" href="/view/hardcover-notebook" aria-label="View Hardcover Notebook">View</a></td>
+          </tr>
+
+          <tr>
+            <td data-label="Product">
+              <div class="inventory-product-name">
+                <span class="inventory-product-icon product-electronics"><i class="fa-solid fa-computer-mouse" aria-hidden="true"></i></span>
+                <span><strong>Wireless Mouse</strong><small>Bluetooth, rechargeable</small></span>
+              </div>
+            </td>
+            <td data-label="Category">Electronics</td>
+            <td data-label="SKU">ELC-1032</td>
+            <td data-label="Stock"><strong>26</strong> units</td>
+            <td data-label="Reorder at"><strong>8</strong> units</td>
+            <td data-label="Unit price">₦18,900</td>
+            <td data-label="Supplier">Supplier C</td>
+            <td data-label="Status"><span class="inventory-status in-stock-status">In stock</span></td>
+            <td data-label="Actions"><a class="inventory-row-view" href="/view/wireless-mouse" aria-label="View Wireless Mouse">View</a></td>
+          </tr>
+
+          <tr>
+            <td data-label="Product">
+              <div class="inventory-product-name">
+                <span class="inventory-product-icon product-grocery"><i class="fa-solid fa-bottle-water" aria-hidden="true"></i></span>
+                <span><strong>Olive Oil, 1 L</strong><small>Cooking oil</small></span>
+              </div>
+            </td>
+            <td data-label="Category">Groceries</td>
+            <td data-label="SKU">GRC-2088</td>
+            <td data-label="Stock"><strong>14</strong> units</td>
+            <td data-label="Reorder at"><strong>10</strong> units</td>
+            <td data-label="Unit price">₦9,800</td>
+            <td data-label="Supplier">Supplier B</td>
+            <td data-label="Status"><span class="inventory-status in-stock-status">In stock</span></td>
+            <td data-label="Actions"><a class="inventory-row-view" href="/view/olive-oil-1l" aria-label="View Olive Oil">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="inventory-table-footer">
+      <span>Showing 5 of 1,248 products</span>
+      <div class="inventory-pagination" aria-label="Product table pages">
+        <button type="button" disabled aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <span class="inventory-current-page">1</span>
+        <button type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>
+
+

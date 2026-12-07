@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "reports" }) %>
+
+<main class="dashboard-page reports-page export-page">
+  <header class="reports-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="reports-page-heading">
+      <a class="reports-back-link" href="/reports"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Reporting</span></a>
+      <h1>Export Report</h1>
+      <p class="reports-page-description">Choose the report, time period, and file format to export.</p>
+    </div>
+  </header>
+
+  <section class="reports-panel export-card" aria-labelledby="export-options-title">
+    <div class="reports-panel-heading"><div><p class="dashboard-overline">Download</p><h2 id="export-options-title">Export options</h2><p>Select what you want to include in your report.</p></div></div>
+    <div class="export-fields">
+      <label class="export-field">
+        <span>Report</span>
+        <select name="report">
+          <option value="overview" <%= selectedReport === 'overview' ? 'selected' : '' %>>Reporting overview</option>
+          <option value="sales" <%= selectedReport === 'sales' ? 'selected' : '' %>>Sales report</option>
+          <option value="stock" <%= selectedReport === 'stock' ? 'selected' : '' %>>Stock report</option>
+        </select>
+      </label>
+      <label class="export-field">
+        <span>From date</span>
+        <input type="date" value="2026-11-07">
+      </label>
+      <label class="export-field">
+        <span>To date</span>
+        <input type="date" value="2026-12-06">
+      </label>
+      <label class="export-field">
+        <span>File format</span>
+        <select name="format">
+          <option>CSV</option>
+          <option>Excel (.xlsx)</option>
+          <option>PDF</option>
+        </select>
+      </label>
+    </div>
+    <div class="export-help"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>The selected report will include the sample figures currently shown in the reporting pages.</span></div>
+    <div class="export-actions">
+      <button class="export-download-button" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Export file</span></button>
+      <a class="export-cancel-link" href="/reports">Cancel</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

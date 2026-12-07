@@ -1,0 +1,66 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "reports" }) %>
+
+<main class="dashboard-page reports-page">
+  <header class="reports-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="reports-page-heading">
+      <p class="dashboard-overline">Business insights</p>
+      <h1>Reporting</h1>
+      <p class="reports-page-description">See how sales and stock are performing across your business.</p>
+    </div>
+    <a class="reports-export-button" href="/export?report=overview"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Export</span></a>
+  </header>
+
+  <nav class="reports-tabs" aria-label="Report pages">
+    <a class="is-current" href="/reports" aria-current="page">Overview</a>
+    <a href="/sales-report">Sales Report</a>
+    <a href="/stock-report">Stock Report</a>
+  </nav>
+
+  <section class="reports-summary-grid" aria-label="Business reporting summary">
+    <article class="reports-summary-card"><span>Total sales</span><strong>₦1,284,500</strong><small>Across 248 orders</small></article>
+    <article class="reports-summary-card"><span>Payments received</span><strong>₦1,105,000</strong><small>86% of sales value</small></article>
+    <article class="reports-summary-card"><span>Inventory value</span><strong>₦8,420,000</strong><small>1,248 products</small></article>
+    <article class="reports-summary-card"><span>Low stock items</span><strong>12</strong><small>3 items out of stock</small></article>
+  </section>
+
+  <section class="reports-overview-grid" aria-label="Sales and inventory overview">
+    <article class="reports-panel reports-sales-trend-panel">
+      <div class="reports-panel-heading">
+        <div><p class="dashboard-overline">Sales</p><h2>Sales performance</h2><p>Monthly sales for the last six months</p></div>
+        <span class="reports-period-label">Last 6 months</span>
+      </div>
+      <div class="reports-chart-legend"><span><i></i>Sales revenue</span></div>
+      <div class="reports-bar-chart" role="img" aria-label="Sales revenue has generally increased over the last six months">
+        <div class="reports-bar-row"><span>Jul</span><div><i style="width: 46%"></i></div><strong>₦740k</strong></div>
+        <div class="reports-bar-row"><span>Aug</span><div><i style="width: 58%"></i></div><strong>₦920k</strong></div>
+        <div class="reports-bar-row"><span>Sep</span><div><i style="width: 51%"></i></div><strong>₦810k</strong></div>
+        <div class="reports-bar-row"><span>Oct</span><div><i style="width: 72%"></i></div><strong>₦1.14m</strong></div>
+        <div class="reports-bar-row"><span>Nov</span><div><i style="width: 83%"></i></div><strong>₦1.32m</strong></div>
+        <div class="reports-bar-row"><span>Dec</span><div><i style="width: 100%"></i></div><strong>₦1.59m</strong></div>
+      </div>
+      <a class="reports-panel-link" href="/sales-report">View sales report <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </article>
+
+    <article class="reports-panel reports-stock-panel">
+      <div class="reports-panel-heading">
+        <div><p class="dashboard-overline">Inventory</p><h2>Stock health</h2><p>Current status of your products</p></div>
+      </div>
+      <div class="reports-stock-metrics">
+        <div><span><i class="is-stock-good"></i>In stock</span><strong>1,116</strong><div class="reports-meter"><i style="width: 89%"></i></div></div>
+        <div><span><i class="is-stock-low"></i>Low stock</span><strong>129</strong><div class="reports-meter is-low"><i style="width: 10%"></i></div></div>
+        <div><span><i class="is-stock-empty"></i>Out of stock</span><strong>3</strong><div class="reports-meter is-empty"><i style="width: 2%"></i></div></div>
+      </div>
+      <div class="reports-stock-value"><span>Total inventory value</span><strong>₦8,420,000</strong></div>
+      <a class="reports-panel-link" href="/stock-report">View stock report <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </article>
+  </section>
+
+  <section class="reports-shortcuts" aria-label="Detailed reports">
+    <a href="/sales-report"><span class="reports-shortcut-icon sales-shortcut-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span><strong>Sales report</strong><small>Revenue, orders, and best-selling products</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+    <a href="/stock-report"><span class="reports-shortcut-icon stock-shortcut-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span><span><strong>Stock report</strong><small>Inventory value, stock levels, and movements</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

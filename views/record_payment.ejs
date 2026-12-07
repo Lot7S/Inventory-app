@@ -1,0 +1,65 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "orders" }) %>
+
+<main class="dashboard-page record-payment-page">
+  <header class="record-payment-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <a class="record-payment-back-link" href="/view-order-detail/<%= orderId %>?status=<%= status %>&amp;payment=<%= paymentStatus %>&amp;step=<%= progressStep %>">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Back to order #<%= orderId %></span>
+    </a>
+    <h1>Record Payment</h1>
+    <p>Enter the payment details received for this order.</p>
+  </header>
+
+  <section class="record-payment-card" aria-label="Payment details">
+    <div class="record-payment-order-summary">
+      <div>
+        <span class="record-payment-summary-label">Order for</span>
+        <strong class="record-payment-order-customer"><%= customerName %></strong>
+        <span class="record-payment-order-number">#<%= orderId %></span>
+      </div>
+      <div class="record-payment-due-block">
+        <span class="record-payment-summary-label">Amount due</span>
+        <strong>₦<%= amountDue %></strong>
+      </div>
+    </div>
+
+    <div class="record-payment-fields">
+      <label class="record-payment-field">
+        <span>Amount received</span>
+        <span class="record-payment-input-wrap"><span>₦</span><input type="number" min="0" step="0.01" placeholder="0.00" aria-label="Amount received"></span>
+      </label>
+      <label class="record-payment-field">
+        <span>Payment date</span>
+        <input type="date" aria-label="Payment date">
+      </label>
+      <label class="record-payment-field">
+        <span>Payment method</span>
+        <select aria-label="Payment method">
+          <option value="" selected disabled>Select a payment method</option>
+          <option>Bank transfer</option>
+          <option>Cash</option>
+          <option>Card</option>
+          <option>Mobile money</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label class="record-payment-field">
+        <span>Reference <small>(optional)</small></span>
+        <input type="text" placeholder="Transaction ID">
+      </label>
+    </div>
+
+    <p class="record-payment-note">Paying less than the amount due marks the order as partially paid.</p>
+
+    <div class="record-payment-actions">
+      <button class="record-payment-save" type="button">Save Payment</button>
+      <a class="record-payment-cancel" href="/view-order-detail/<%= orderId %>?status=<%= status %>&amp;payment=<%= paymentStatus %>&amp;step=<%= progressStep %>">Cancel</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

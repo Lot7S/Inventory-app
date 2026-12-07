@@ -1,0 +1,196 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "orders" }) %>
+
+<main class="dashboard-page orders-page">
+  <header class="orders-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="orders-page-heading">
+      <p class="dashboard-overline">Sales management</p>
+      <h1>Orders</h1>
+      <p class="orders-page-description">Track customer orders, payments, and fulfillment.</p>
+    </div>
+    <div class="orders-page-actions">
+      <button class="orders-export-button" type="button">
+        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        <span>Export</span>
+      </button>
+      <a class="orders-new-button" href="/new-order">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>New order</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="orders-summary-grid" aria-label="Order totals by status">
+    <article class="orders-summary-card is-selected">
+      <span>All</span><strong>248</strong>
+    </article>
+    <article class="orders-summary-card">
+      <span>Pending</span><strong>12</strong>
+    </article>
+    <article class="orders-summary-card">
+      <span>Processing</span><strong>18</strong>
+    </article>
+    <article class="orders-summary-card">
+      <span>Shipped</span><strong>24</strong>
+    </article>
+    <article class="orders-summary-card">
+      <span>Delivered</span><strong>177</strong>
+    </article>
+    <article class="orders-summary-card">
+      <span>Cancelled</span><strong>17</strong>
+    </article>
+  </section>
+
+  <section class="orders-toolbar" aria-label="Search and filter orders">
+    <label class="orders-search-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="orders-visually-hidden">Search orders</span>
+      <input type="search" placeholder="Search by order number or customer" />
+    </label>
+    <label class="orders-filter-field">
+      <span class="orders-visually-hidden">Filter by date range</span>
+      <select name="daysFilter" aria-label="Orders from the last 30 days">
+        <option value="1">Last 1 day</option>
+        <option value="2">Last 2 days</option>
+        <option value="3">Last 3 days</option>
+        <option value="4">Last 4 days</option>
+        <option value="5">Last 5 days</option>
+        <option value="6">Last 6 days</option>
+        <option value="7">Last 7 days</option>
+        <option value="8">Last 8 days</option>
+        <option value="9">Last 9 days</option>
+        <option value="10">Last 10 days</option>
+        <option value="11">Last 11 days</option>
+        <option value="12">Last 12 days</option>
+        <option value="13">Last 13 days</option>
+        <option value="14">Last 14 days</option>
+        <option value="15">Last 15 days</option>
+        <option value="16">Last 16 days</option>
+        <option value="17">Last 17 days</option>
+        <option value="18">Last 18 days</option>
+        <option value="19">Last 19 days</option>
+        <option value="20">Last 20 days</option>
+        <option value="21">Last 21 days</option>
+        <option value="22">Last 22 days</option>
+        <option value="23">Last 23 days</option>
+        <option value="24">Last 24 days</option>
+        <option value="25">Last 25 days</option>
+        <option value="26">Last 26 days</option>
+        <option value="27">Last 27 days</option>
+        <option value="28">Last 28 days</option>
+        <option value="29">Last 29 days</option>
+        <option value="30" selected>Last 30 days</option>
+        </select>
+    </label>
+    <label class="orders-filter-field">
+      <span class="orders-visually-hidden">Filter by payment</span>
+      <select name="paymentFilter" aria-label="All payments">
+        <option value="all" selected>All payments</option>
+        <option value="paid">Paid</option>
+        <option value="partial">Partial</option>
+        <option value="unpaid">Unpaid</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="orders-table-panel" aria-labelledby="orders-table-title">
+    <div class="orders-table-heading">
+      <div>
+        <h2 id="orders-table-title">Recent orders</h2>
+        <p>Newest orders appear first.</p>
+      </div>
+      <span class="orders-record-count">Showing 6 of 248 orders</span>
+    </div>
+    <div class="orders-table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Customer</th>
+            <th scope="col">Date</th>
+            <th scope="col">Items</th>
+            <th scope="col">Total</th>
+            <th scope="col">Payment</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="orders-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1048</strong></td>
+            <td data-label="Customer">Customer A</td>
+            <td data-label="Date">Dec 4, 2026</td>
+            <td data-label="Items">3 items</td>
+            <td data-label="Total"><strong>₦145,000</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status paid">Paid</span></td>
+            <td data-label="Status"><span class="orders-status shipped">Shipped</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1048?status=Shipped&amp;payment=Paid&amp;step=3" aria-label="View order SH-1048">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1047</strong></td>
+            <td data-label="Customer">Customer B</td>
+            <td data-label="Date">Dec 3, 2026</td>
+            <td data-label="Items">2 items</td>
+            <td data-label="Total"><strong>₦23,500</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status partial">Partial</span></td>
+            <td data-label="Status"><span class="orders-status pending">Pending</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1047?status=Pending&amp;payment=Partial&amp;step=2" aria-label="View order SH-1047">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1046</strong></td>
+            <td data-label="Customer">Customer C</td>
+            <td data-label="Date">Dec 2, 2026</td>
+            <td data-label="Items">1 item</td>
+            <td data-label="Total"><strong>₦12,500</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status unpaid">Unpaid</span></td>
+            <td data-label="Status"><span class="orders-status processing">Processing</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1046?status=Processing&amp;payment=Unpaid&amp;step=1" aria-label="View order SH-1046">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1045</strong></td>
+            <td data-label="Customer">Customer D</td>
+            <td data-label="Date">Dec 1, 2026</td>
+            <td data-label="Items">4 items</td>
+            <td data-label="Total"><strong>₦87,000</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status paid">Paid</span></td>
+            <td data-label="Status"><span class="orders-status delivered">Delivered</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1045?status=Delivered&amp;payment=Paid&amp;step=4" aria-label="View order SH-1045">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1044</strong></td>
+            <td data-label="Customer">Customer E</td>
+            <td data-label="Date">Nov 30, 2026</td>
+            <td data-label="Items">2 items</td>
+            <td data-label="Total"><strong>₦34,000</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status unpaid">Unpaid</span></td>
+            <td data-label="Status"><span class="orders-status cancelled">Cancelled</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1044?status=Cancelled&amp;payment=Unpaid&amp;step=0" aria-label="View order SH-1044">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Order"><strong class="orders-order-number">#SH-1043</strong></td>
+            <td data-label="Customer">Customer F</td>
+            <td data-label="Date">Nov 29, 2026</td>
+            <td data-label="Items">1 item</td>
+            <td data-label="Total"><strong>₦45,000</strong></td>
+            <td data-label="Payment"><span class="orders-payment-status paid">Paid</span></td>
+            <td data-label="Status"><span class="orders-status delivered">Delivered</span></td>
+            <td data-label="Actions"><a class="orders-view-button" href="/view-order-detail/SH-1043?status=Delivered&amp;payment=Paid&amp;step=4" aria-label="View order SH-1043">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="orders-table-footer">
+      <span>Showing 6 of 248 orders</span>
+      <div class="inventory-pagination" aria-label="Order table pages">
+        <button type="button" disabled aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <span class="inventory-current-page">1</span>
+        <button type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

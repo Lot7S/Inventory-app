@@ -1,0 +1,61 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "reports" }) %>
+
+<main class="dashboard-page reports-page">
+  <header class="reports-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="reports-page-heading">
+      <a class="reports-back-link" href="/reports"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Reporting</span></a>
+      <h1>Stock Report</h1>
+      <p class="reports-page-description">Review inventory value, stock levels, and recent movements.</p>
+    </div>
+    <a class="reports-export-button" href="/export?report=stock"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Export</span></a>
+  </header>
+
+  <nav class="reports-tabs" aria-label="Report pages">
+    <a href="/reports">Overview</a><a href="/sales-report">Sales Report</a><a class="is-current" href="/stock-report" aria-current="page">Stock Report</a>
+  </nav>
+
+  <div class="reports-period-strip"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Current stock snapshot</span><span>Updated Dec 6, 2026</span></div>
+
+  <section class="reports-summary-grid stock-summary-grid" aria-label="Stock report metrics">
+    <article class="reports-summary-card"><span>Total products</span><strong>1,248</strong><small>Across all categories</small></article>
+    <article class="reports-summary-card"><span>Inventory value</span><strong>₦8,420,000</strong><small>At current cost</small></article>
+    <article class="reports-summary-card"><span>Low stock</span><strong>12</strong><small>At or below reorder level</small></article>
+    <article class="reports-summary-card"><span>Out of stock</span><strong>3</strong><small>Need replenishment</small></article>
+  </section>
+
+  <section class="reports-overview-grid stock-report-grid">
+    <article class="reports-panel stock-category-panel">
+      <div class="reports-panel-heading"><div><p class="dashboard-overline">Valuation</p><h2>Stock value by category</h2><p>Share of current inventory cost</p></div></div>
+      <ul class="reports-category-list">
+        <li><div><span>Electronics</span><strong>₦4,212,000</strong></div><div class="reports-meter"><i style="width: 50%"></i></div></li>
+        <li><div><span>Groceries</span><strong>₦2,526,000</strong></div><div class="reports-meter is-lavender"><i style="width: 30%"></i></div></li>
+        <li><div><span>Stationery</span><strong>₦1,682,000</strong></div><div class="reports-meter is-green"><i style="width: 20%"></i></div></li>
+      </ul>
+    </article>
+    <article class="reports-panel stock-health-panel">
+      <div class="reports-panel-heading"><div><p class="dashboard-overline">Availability</p><h2>Stock health</h2><p>Products grouped by current level</p></div></div>
+      <div class="reports-health-row"><span><i class="is-stock-good"></i>In stock</span><strong>1,116</strong><small>89%</small></div>
+      <div class="reports-health-row"><span><i class="is-stock-low"></i>Low stock</span><strong>129</strong><small>10%</small></div>
+      <div class="reports-health-row"><span><i class="is-stock-empty"></i>Out of stock</span><strong>3</strong><small>&lt;1%</small></div>
+    </article>
+  </section>
+
+  <section class="reports-panel reports-table-panel" aria-labelledby="stock-movement-title">
+    <div class="reports-panel-heading"><div><p class="dashboard-overline">Activity</p><h2 id="stock-movement-title">Recent stock movements</h2><p>Received and sold quantities across your inventory</p></div></div>
+    <div class="reports-table-wrap">
+      <table class="reports-table">
+        <thead><tr><th>Product</th><th>Opening stock</th><th>Received</th><th>Sold</th><th>Current stock</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Wireless Headphones</strong><small>ELC-1024</small></td><td>35 units</td><td>20 units</td><td>13 units</td><td><strong>42 units</strong></td></tr>
+          <tr><td><strong>Wireless Mouse</strong><small>ELC-1032</small></td><td>30 units</td><td>12 units</td><td>16 units</td><td><strong>26 units</strong></td></tr>
+          <tr><td><strong>Golden Rice, 5 kg</strong><small>GRC-2041</small></td><td>25 units</td><td>30 units</td><td>47 units</td><td><strong>8 units</strong></td></tr>
+          <tr><td><strong>Olive Oil, 1 L</strong><small>GRC-2088</small></td><td>18 units</td><td>24 units</td><td>15 units</td><td><strong>27 units</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

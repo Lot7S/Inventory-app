@@ -1,0 +1,78 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "inventory" }) %>
+
+<main class="dashboard-page adjust-stock-page" data-product-id="<%= productId %>">
+  <header class="adjust-stock-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <a class="adjust-stock-back-link" href="/view/<%= productId %>">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Wireless Headphones</span>
+      </a>
+      <h1>Adjust Stock</h1>
+      <p>Wireless Headphones (ELC-1024). Currently 42 units.</p>
+    </div>
+  </header>
+
+  <section class="adjust-stock-card" aria-labelledby="adjust-stock-form-title">
+    <div class="adjust-stock-card-heading">
+      <h2 id="adjust-stock-form-title">Stock adjustment</h2>
+      <p>Choose how you want to update this item’s stock.</p>
+    </div>
+
+    <form class="adjust-stock-form">
+      <fieldset class="adjust-stock-type-fieldset">
+        <legend>Adjustment type</legend>
+        <div class="adjust-stock-type-options">
+          <label class="adjust-stock-type-option">
+            <input class="adjust-stock-radio" type="radio" name="adjustmentType" value="add" checked />
+            <span class="adjust-stock-radio-mark" aria-hidden="true"></span>
+            <span class="adjust-stock-type-copy"><strong>Add stock</strong><small>Increase the current quantity</small></span>
+          </label>
+          <label class="adjust-stock-type-option">
+            <input class="adjust-stock-radio" type="radio" name="adjustmentType" value="remove" />
+            <span class="adjust-stock-radio-mark" aria-hidden="true"></span>
+            <span class="adjust-stock-type-copy"><strong>Remove stock</strong><small>Decrease the current quantity</small></span>
+          </label>
+          <label class="adjust-stock-type-option">
+            <input class="adjust-stock-radio" type="radio" name="adjustmentType" value="set" />
+            <span class="adjust-stock-radio-mark" aria-hidden="true"></span>
+            <span class="adjust-stock-type-copy"><strong>Set to exact count</strong><small>Replace stock with a counted amount</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="adjust-stock-fields">
+        <div class="adjust-stock-field">
+          <label for="adjust-stock-quantity">Quantity</label>
+          <input id="adjust-stock-quantity" name="quantity" type="number" min="0" step="1" placeholder="Enter quantity" inputmode="numeric" />
+        </div>
+        <div class="adjust-stock-field">
+          <label for="adjust-stock-reason">Reason</label>
+          <select id="adjust-stock-reason" name="reason">
+            <option value="" selected>Select a reason</option>
+            <option value="received-delivery">Received delivery</option>
+            <option value="customer-return">Customer return</option>
+            <option value="stock-correction">Stock correction</option>
+            <option value="damaged-expired">Damaged or expired</option>
+            <option value="theft-loss">Theft or loss</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="adjust-stock-field adjust-stock-notes-field">
+          <label for="adjust-stock-notes">Notes <span>(optional)</span></label>
+          <textarea id="adjust-stock-notes" name="notes" rows="4" placeholder="Add a note about this adjustment..."></textarea>
+        </div>
+      </div>
+
+      <div class="adjust-stock-actions">
+        <button class="adjust-stock-save-button" type="button">Save Adjustment</button>
+        <a class="adjust-stock-cancel-button" href="/view/<%= productId %>">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

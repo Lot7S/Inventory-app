@@ -11,7 +11,7 @@
         Create an account to start organizing your inventory.
       </p>
 
-      <form class="login-form" method="post" action="/dashboard">
+      <form class="login-form" method="post" action="/register">
         <div class="login-field">
           <label for="register-email">Email address</label>
           <input
@@ -42,7 +42,7 @@
           <span>or create an account with</span>
         </div>
 
-        <button class="google-sign-in" type="button">
+        <button class="google-sign-in" type="submit" formaction="/auth/google" formmethod="GET" formnovalidate>
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
             <path
               fill="#4285F4"

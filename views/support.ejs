@@ -1,0 +1,97 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "support" }) %>
+
+<main class="dashboard-page support-page">
+  <header class="support-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="support-page-heading">
+      <p class="dashboard-overline">Help &amp; resources</p>
+      <h1>Support</h1>
+      <p class="support-page-description">Find answers, check your support requests, or get in touch with our team.</p>
+    </div>
+    <div class="support-availability"><span aria-hidden="true"></span> Here to help</div>
+  </header>
+
+  <nav class="support-tabs" aria-label="Support sections">
+    <a class="<%= activeTab === 'help' ? 'is-current' : '' %>" href="/support?tab=help" <%- activeTab === 'help' ? 'aria-current="page"' : '' %>><i class="fa-solid fa-book-open" aria-hidden="true"></i> Help Center</a>
+    <a class="<%= activeTab === 'tickets' ? 'is-current' : '' %>" href="/support?tab=tickets" <%- activeTab === 'tickets' ? 'aria-current="page"' : '' %>><i class="fa-solid fa-ticket" aria-hidden="true"></i> My Tickets</a>
+    <a class="<%= activeTab === 'contact' ? 'is-current' : '' %>" href="/support?tab=contact" <%- activeTab === 'contact' ? 'aria-current="page"' : '' %>><i class="fa-solid fa-headset" aria-hidden="true"></i> Contact Support</a>
+  </nav>
+
+  <% if (activeTab === "help") { %>
+    <section class="support-help-layout" aria-label="Help Center">
+      <div class="support-help-main">
+        <section class="support-search-panel">
+          <div class="support-search-copy"><p class="dashboard-overline">Help Center</p><h2>How can we help?</h2><p>Browse practical guides for your day-to-day inventory tasks.</p></div>
+          <label class="support-search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="support-visually-hidden">Search help articles</span><input type="search" placeholder="Search help articles" aria-label="Search help articles" /></label>
+        </section>
+
+        <section class="support-panel" aria-labelledby="support-topics-heading">
+          <div class="support-panel-heading"><div><h2 id="support-topics-heading">Browse help topics</h2><p>Choose a topic to find step-by-step guidance.</p></div></div>
+          <div class="support-topic-grid">
+            <a href="#support-article-add-item" class="support-topic-card"><span class="support-topic-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span><span><strong>Products &amp; stock</strong><small>Items, quantities, and stock adjustments</small></span><i class="fa-solid fa-chevron-right support-topic-arrow" aria-hidden="true"></i></a>
+            <a href="#support-article-orders" class="support-topic-card"><span class="support-topic-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span><span><strong>Orders &amp; sales</strong><small>Customer orders, payments, and delivery</small></span><i class="fa-solid fa-chevron-right support-topic-arrow" aria-hidden="true"></i></a>
+            <a href="#support-article-purchases" class="support-topic-card"><span class="support-topic-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span><strong>Purchases &amp; suppliers</strong><small>Purchase orders and received stock</small></span><i class="fa-solid fa-chevron-right support-topic-arrow" aria-hidden="true"></i></a>
+            <a href="#support-article-reports" class="support-topic-card"><span class="support-topic-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><span><strong>Reports &amp; settings</strong><small>Business preferences and performance</small></span><i class="fa-solid fa-chevron-right support-topic-arrow" aria-hidden="true"></i></a>
+          </div>
+        </section>
+
+        <section class="support-panel" aria-labelledby="support-guides-heading">
+          <div class="support-panel-heading"><div><h2 id="support-guides-heading">Popular guides</h2><p>Quick answers to common inventory questions.</p></div></div>
+          <div class="support-guide-list">
+            <a id="support-article-add-item" href="#support-faq-add-item"><span class="support-guide-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span><span><strong>How to add a product to your inventory</strong><small>Set up product details, prices, and reorder levels.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a id="support-article-orders" href="#support-faq-orders"><span class="support-guide-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span><span><strong>Track an order from creation to delivery</strong><small>Review order status and record a customer payment.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a id="support-article-purchases" href="#support-faq-purchases"><span class="support-guide-icon"><i class="fa-solid fa-truck-ramp-box" aria-hidden="true"></i></span><span><strong>Record stock received from a supplier</strong><small>Receive part or all of a purchase order.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a id="support-article-reports" href="#support-faq-reports"><span class="support-guide-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><span><strong>Understand your sales and stock reports</strong><small>See sales trends, stock health, and inventory value.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </section>
+
+        <section class="support-panel support-faq-panel" aria-labelledby="support-faq-heading">
+          <div class="support-panel-heading"><div><h2 id="support-faq-heading">Frequently asked questions</h2><p>Short answers to things people often ask.</p></div></div>
+          <details class="support-faq-item" id="support-faq-add-item"><summary>How do I add a new item?</summary><p>Open Inventory, choose Add item, enter the product details and starting quantity, then save it.</p></details>
+          <details class="support-faq-item" id="support-faq-orders"><summary>Where can I check an order’s progress?</summary><p>Open Orders and select View on an order to see its payment status, progress, and item details.</p></details>
+          <details class="support-faq-item" id="support-faq-purchases"><summary>How do I record stock that arrived?</summary><p>Open the purchase order, choose Receive Stock, enter the quantity received, and review the receipt details.</p></details>
+          <details class="support-faq-item" id="support-faq-reports"><summary>Where can I find sales and stock summaries?</summary><p>Open Reporting and choose Overview, Sales Report, or Stock Report.</p></details>
+        </section>
+      </div>
+
+      <aside class="support-help-aside">
+        <section class="support-contact-card"><span class="support-contact-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><h2>Need a hand?</h2><p>Tell us what you’re trying to do and our team can help you find the next step.</p><a class="support-primary-button" href="/support?tab=contact">Contact Support</a></section>
+        <section class="support-aside-note"><i class="fa-regular fa-clock" aria-hidden="true"></i><span><strong>Keep track of your requests</strong><small>View updates and replies from the My Tickets tab.</small></span><a href="/support?tab=tickets" aria-label="View my support tickets"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></section>
+      </aside>
+    </section>
+  <% } else if (activeTab === "tickets") { %>
+    <section class="support-panel support-tickets-panel" aria-labelledby="support-tickets-heading">
+      <div class="support-panel-heading support-tickets-heading"><div><p class="dashboard-overline">Your requests</p><h2 id="support-tickets-heading">My Tickets</h2><p>Check the latest status of your support requests.</p></div><a class="support-primary-button" href="/support?tab=contact"><i class="fa-solid fa-plus" aria-hidden="true"></i> New request</a></div>
+      <div class="support-ticket-list" role="list" aria-label="Sample support tickets">
+        <article class="support-ticket-row" role="listitem"><div class="support-ticket-id">SH-1048</div><div class="support-ticket-subject"><strong>Stock count does not match my adjustment</strong><small>Products &amp; stock · Updated Dec 5, 2026</small></div><span class="support-status is-open">Open</span><span class="support-ticket-updated"><small>Last update</small>Dec 5, 2026</span><span class="support-ticket-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></article>
+        <article class="support-ticket-row" role="listitem"><div class="support-ticket-id">SH-1042</div><div class="support-ticket-subject"><strong>Question about a partially paid order</strong><small>Orders &amp; sales · Updated Dec 3, 2026</small></div><span class="support-status is-progress">In progress</span><span class="support-ticket-updated"><small>Last update</small>Dec 3, 2026</span><span class="support-ticket-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></article>
+        <article class="support-ticket-row" role="listitem"><div class="support-ticket-id">SH-1031</div><div class="support-ticket-subject"><strong>How to update a supplier’s contact details</strong><small>Purchases &amp; suppliers · Updated Nov 28, 2026</small></div><span class="support-status is-resolved">Resolved</span><span class="support-ticket-updated"><small>Last update</small>Nov 28, 2026</span><span class="support-ticket-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></article>
+      </div>
+      <p class="support-sample-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> These example tickets are sample content and will be replaced with your saved requests.</p>
+    </section>
+  <% } else { %>
+    <section class="support-contact-layout" aria-label="Contact Support">
+      <div class="support-panel support-contact-form-panel">
+        <div class="support-panel-heading"><div><p class="dashboard-overline">We’re listening</p><h2>Contact Support</h2><p>Share a few details and we’ll point you in the right direction.</p></div></div>
+        <form class="support-contact-form">
+          <div class="support-form-grid">
+            <label class="support-field">Your name<input type="text" placeholder="Enter your name" /></label>
+            <label class="support-field">Email address<input type="email" placeholder="name@example.com" /></label>
+            <label class="support-field support-field-full">What do you need help with?<select><option value="" selected disabled>Select a topic</option><option>Products and stock</option><option>Orders and payments</option><option>Purchases and suppliers</option><option>Reports and settings</option><option>Something else</option></select></label>
+            <label class="support-field support-field-full">Subject<input type="text" placeholder="Briefly describe the issue" /></label>
+            <label class="support-field support-field-full">How can we help?<textarea rows="5" placeholder="Share what happened and what you were trying to do."></textarea></label>
+          </div>
+          <p class="support-form-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Please don’t include passwords or other sensitive account details.</p>
+          <div class="support-form-actions"><button class="support-primary-button" type="button">Send request</button><a class="support-secondary-button" href="/support?tab=help">Cancel</a></div>
+        </form>
+      </div>
+      <aside class="support-contact-aside">
+        <div class="support-panel"><span class="support-contact-icon"><i class="fa-regular fa-message" aria-hidden="true"></i></span><h2>What happens next?</h2><p>Your request will appear in My Tickets so you can follow its status and any replies.</p><a class="support-aside-link" href="/support?tab=tickets">View My Tickets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="support-panel support-contact-tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>For a quicker answer, browse the Help Center guides and common questions first.</p><a class="support-aside-link" href="/support?tab=help">Browse Help Center <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </aside>
+    </section>
+  <% } %>
+</main>
+
+<%- include("partials/footer") %>

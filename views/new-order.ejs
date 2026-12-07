@@ -1,0 +1,125 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "orders" }) %>
+
+<main class="dashboard-page new-order-page">
+  <header class="new-order-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <a class="new-order-back-link" href="/orders">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Orders</span>
+      </a>
+      <h1>New Order</h1>
+      <p>Add the customer and the items they are buying.</p>
+    </div>
+  </header>
+
+  <form class="new-order-form">
+    <section class="new-order-section" aria-labelledby="new-order-customer-title">
+      <div class="new-order-section-heading">
+        <h2 id="new-order-customer-title">Order details</h2>
+      </div>
+      <div class="new-order-customer-row">
+        <div class="new-order-field">
+          <label for="new-order-customer">Customer</label>
+          <select id="new-order-customer" name="customer">
+            <option value="" disabled selected>Select a customer</option>
+            <option value="customer-a">Customer A</option>
+            <option value="customer-b">Customer B</option>
+            <option value="customer-c">Customer C</option>
+          </select>
+        </div>
+        <div class="new-order-field">
+          <label for="new-order-date">Order date</label>
+          <input id="new-order-date" name="orderDate" type="date" value="2026-12-05" />
+        </div>
+        <button class="new-order-customer-button" type="button">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>New customer</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="new-order-section new-order-items-section" aria-labelledby="new-order-items-title">
+      <div class="new-order-section-heading">
+        <div>
+          <h2 id="new-order-items-title">Items</h2>
+          <p>Add the products included in this order.</p>
+        </div>
+      </div>
+      <div class="new-order-items-table-wrap">
+        <table class="new-order-items-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">In stock</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Total</th>
+              <th scope="col"><span class="new-order-visually-hidden">Remove item</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Item"><span class="new-order-product-name">Wireless Headphones</span><small class="new-order-product-sku">ELC-1024</small></td>
+              <td data-label="In stock">42 units</td>
+              <td data-label="Quantity"><input class="new-order-quantity" name="quantityHeadphones" type="number" min="1" value="2" inputmode="numeric" aria-label="Wireless Headphones quantity" /></td>
+              <td data-label="Unit price">₦45,000</td>
+              <td data-label="Total"><strong>₦90,000</strong></td>
+              <td data-label="Remove"><button class="new-order-remove-button" type="button">Remove</button></td>
+            </tr>
+            <tr>
+              <td data-label="Item"><span class="new-order-product-name">Wireless Mouse</span><small class="new-order-product-sku">ELC-1032</small></td>
+              <td data-label="In stock">26 units</td>
+              <td data-label="Quantity"><input class="new-order-quantity" name="quantityMouse" type="number" min="1" value="1" inputmode="numeric" aria-label="Wireless Mouse quantity" /></td>
+              <td data-label="Unit price">₦18,900</td>
+              <td data-label="Total"><strong>₦18,900</strong></td>
+              <td data-label="Remove"><button class="new-order-remove-button" type="button">Remove</button></td>
+            </tr>
+            <tr>
+              <td data-label="Item"><span class="new-order-product-name">Golden Rice, 5 kg</span><small class="new-order-product-sku">GRC-2041</small></td>
+              <td data-label="In stock">8 units</td>
+              <td data-label="Quantity"><input class="new-order-quantity" name="quantityRice" type="number" min="1" value="3" inputmode="numeric" aria-label="Golden Rice quantity" /></td>
+              <td data-label="Unit price">₦12,500</td>
+              <td data-label="Total"><strong>₦37,500</strong></td>
+              <td data-label="Remove"><button class="new-order-remove-button" type="button">Remove</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="new-order-add-item-button" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Add item</span>
+      </button>
+    </section>
+
+    <section class="new-order-checkout-section" aria-label="Payment and order total">
+      <div class="new-order-payment-field">
+        <label for="new-order-payment">Payment method</label>
+        <select id="new-order-payment" name="paymentMethod">
+          <option value="pay-later" selected>Pay later / send invoice</option>
+          <option value="cash">Cash</option>
+          <option value="bank-transfer">Bank transfer</option>
+          <option value="card">Card</option>
+          <option value="mobile-money">Mobile money</option>
+        </select>
+      </div>
+      <div class="new-order-totals">
+        <div><span>Subtotal</span><strong>₦146,400</strong></div>
+        <div><span>Tax</span><strong>₦0.00</strong></div>
+        <div><span>Discount</span><strong>₦0.00</strong></div>
+        <div class="new-order-grand-total"><span>Total</span><strong>₦146,400</strong></div>
+      </div>
+    </section>
+
+    <div class="new-order-actions">
+      <button class="new-order-create-button" type="button">Create order</button>
+      <button class="new-order-draft-button" type="button">Save as draft</button>
+      <a class="new-order-cancel-button" href="/orders">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>

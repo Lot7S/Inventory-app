@@ -1,0 +1,140 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page profile-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link is-active" href="/profile" aria-current="page">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/settings?section=inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content profile-settings-content" aria-labelledby="profile-title">
+      <div class="settings-content-heading profile-content-heading">
+        <div>
+          <h2 id="profile-title">Profile</h2>
+          <p>Your personal account details.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-regular fa-user"></i>
+        </span>
+      </div>
+
+      <form class="profile-form" id="profile-form">
+        <section class="profile-photo-section" aria-label="Profile photo">
+          <div class="profile-avatar" role="img" aria-label="Default illustrated profile avatar">
+            <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+              <circle cx="40" cy="40" r="40" fill="#F4E3E8" />
+              <path d="M8 80c2-17 14-27 32-27s30 10 32 27" fill="#B5B9F0" />
+              <path d="M33 45h14v14H33z" fill="#D99970" />
+              <ellipse cx="40" cy="34" rx="16" ry="19" fill="#E9B18D" />
+              <path d="M24 33c-1-16 7-24 18-24 12 0 19 9 17 24l-4-4-2-9c-8 5-16 6-26 5l-1 8z" fill="#33282B" />
+              <path d="M30 33c2 1 4 1 6 0m8 0c2 1 4 1 6 0" fill="none" stroke="#33282B" stroke-linecap="round" stroke-width="2" />
+              <circle cx="35" cy="37" r="1.5" fill="#33282B" />
+              <circle cx="46" cy="37" r="1.5" fill="#33282B" />
+              <path d="M36 45c2 2 6 2 8 0" fill="none" stroke="#A75D58" stroke-linecap="round" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="profile-photo-copy">
+            <strong>Profile photo</strong>
+            <p>Choose a photo that helps your team recognize you.</p>
+            <div class="profile-photo-actions">
+              <input class="profile-photo-input" id="profile-photo" name="profilePhoto" type="file" accept="image/*" />
+              <label class="profile-photo-button" for="profile-photo">
+                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                <span>Change photo</span>
+              </label>
+              <span class="profile-photo-note">JPG, PNG, or WEBP</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-fields-grid">
+          <div class="settings-field">
+            <label for="profile-name">Name</label>
+            <input id="profile-name" name="name" type="text" placeholder="Hulk Banner" autocomplete="name" />
+          </div>
+          <div class="settings-field">
+            <label for="profile-email">Email</label>
+            <input id="profile-email" name="email" type="email" placeholder="hulk.banner@example.com" autocomplete="email" />
+          </div>
+        </div>
+        <div class="settings-form-actions profile-save-actions">
+          <button class="settings-save-button" type="button" form="profile-form">Save changes</button>
+          <button class="settings-cancel-button" type="reset" form="profile-form">Cancel</button>
+        </div>
+      </form>
+
+      <section class="profile-password-section" aria-labelledby="profile-password-title">
+        <div class="profile-section-heading">
+          <div>
+            <h3 id="profile-password-title">Password</h3>
+            <p>Hidden for accounts that sign in with Google only.</p>
+          </div>
+          <button class="profile-secondary-button" type="button">Change password</button>
+        </div>
+      </section>
+
+      <section class="profile-device-section" aria-labelledby="profile-device-title">
+        <div class="profile-section-heading">
+          <div>
+            <h3 id="profile-device-title">Log out of this device</h3>
+            <p>End your current session on this device.</p>
+          </div>
+          <a class="profile-logout-button" href="/logout">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            <span>Log out</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="profile-delete-section" aria-labelledby="profile-delete-title">
+        <div>
+          <h3 id="profile-delete-title">Delete account</h3>
+          <p>Removes your account data permanently.</p>
+        </div>
+        <button class="profile-delete-button" type="button">Delete account</button>
+      </section>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
+

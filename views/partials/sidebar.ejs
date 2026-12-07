@@ -53,34 +53,34 @@
 
   <nav class="sidebar-navigation" aria-label="Dashboard navigation">
     <div class="sidebar-primary-links">
-      <a class="sidebar-link is-active" href="/dashboard" aria-current="page">
+      <a class="sidebar-link <%= activePage === 'dashboard' ? 'is-active' : '' %>" href="/dashboard" <%- activePage === 'dashboard' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-table-columns" aria-hidden="true"></i
         ><span>Dashboard</span>
       </a>
-      <a class="sidebar-link" href="/inventory">
+      <a class="sidebar-link <%= activePage === 'inventory' ? 'is-active' : '' %>" href="/inventory" <%- activePage === 'inventory' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i
         ><span>Inventory</span>
       </a>
-      <a class="sidebar-link" href="/orders">
+      <a class="sidebar-link <%= activePage === 'orders' ? 'is-active' : '' %>" href="/orders" <%- activePage === 'orders' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-receipt" aria-hidden="true"></i
         ><span>Orders</span>
       </a>
-      <a class="sidebar-link" href="/purchases">
+      <a class="sidebar-link <%= activePage === 'purchases' ? 'is-active' : '' %>" href="/purchases" <%- activePage === 'purchases' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i
         ><span>Purchase</span>
       </a>
-      <a class="sidebar-link" href="/reports">
+      <a class="sidebar-link <%= activePage === 'reports' ? 'is-active' : '' %>" href="/reports" <%- activePage === 'reports' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-chart-pie" aria-hidden="true"></i
         ><span>Reporting</span>
       </a>
     </div>
 
     <div class="sidebar-utility-links">
-      <a class="sidebar-link" href="/support">
+      <a class="sidebar-link <%= activePage === 'support' ? 'is-active' : '' %>" href="/support" <%- activePage === 'support' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-circle-question" aria-hidden="true"></i
         ><span>Support</span>
       </a>
-      <a class="sidebar-link" href="/settings">
+      <a class="sidebar-link <%= activePage === 'settings' ? 'is-active' : '' %>" href="/profile" <%- activePage === 'settings' ? 'aria-current="page"' : '' %>>
         <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span>
       </a>
     </div>
@@ -94,3 +94,4 @@
   </div>
 </aside>
 <label class="sidebar-backdrop" for="sidebar-toggle" aria-hidden="true"></label>
+

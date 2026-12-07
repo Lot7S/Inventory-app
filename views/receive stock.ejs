@@ -1,0 +1,72 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "purchases" }) %>
+
+<main class="dashboard-page receive-stock-page">
+  <header class="receive-stock-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <a class="receive-stock-back-link" href="/view-purchase-order/<%= encodeURIComponent(poId) %>?status=<%= encodeURIComponent(status) %>&amp;payment=<%= encodeURIComponent(paymentStatus) %>&amp;step=<%= encodeURIComponent(progressStep) %>&amp;supplier=<%= encodeURIComponent(supplierName) %>&amp;email=<%= encodeURIComponent(supplierEmail) %>&amp;expected=<%= encodeURIComponent(expectedDate) %>&amp;total=<%= encodeURIComponent(totalAmount) %>&amp;paid=<%= encodeURIComponent(paidAmount) %>&amp;method=<%= encodeURIComponent(paymentMethod) %>">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Purchase Order #<%= poId %></span>
+    </a>
+    <h1>Receive Stock</h1>
+    <p><strong>#<%= poId %></strong> · <%= supplierName %></p>
+  </header>
+
+  <section class="receive-stock-card" aria-labelledby="receive-stock-items-title">
+    <div class="receive-stock-section-heading">
+      <div>
+        <h2 id="receive-stock-items-title">Enter what arrived today</h2>
+        <p>Record the quantities received for this purchase order.</p>
+      </div>
+    </div>
+
+    <div class="receive-stock-table-wrap">
+      <table class="receive-stock-table">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Ordered</th>
+            <th scope="col">Received</th>
+            <th scope="col">Arriving now</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Item"><span class="receive-stock-item-name">Wireless Headphones</span><small>ELC-1024</small></td>
+            <td data-label="Ordered">10 units</td>
+            <td data-label="Received">5 of 10</td>
+            <td data-label="Arriving now"><input type="number" min="0" max="5" value="0" inputmode="numeric" aria-label="Wireless Headphones arriving now"></td>
+          </tr>
+          <tr>
+            <td data-label="Item"><span class="receive-stock-item-name">Wireless Mouse</span><small>ELC-1032</small></td>
+            <td data-label="Ordered">10 units</td>
+            <td data-label="Received">10 of 10</td>
+            <td data-label="Arriving now"><input type="number" min="0" max="0" value="0" inputmode="numeric" aria-label="Wireless Mouse arriving now"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="receive-stock-extra-fields">
+      <label class="receive-stock-field">
+        <span>Date received</span>
+        <input type="date" value="2026-12-06">
+      </label>
+      <label class="receive-stock-field">
+        <span>Notes <small>(optional)</small></span>
+        <textarea rows="3" placeholder="e.g., One box damaged"></textarea>
+      </label>
+    </div>
+
+    <p class="receive-stock-confirmation-note">Confirming will add these quantities to your stock and record them in stock history.</p>
+
+    <div class="receive-stock-actions">
+      <button class="receive-stock-confirm-button" type="button">Confirm Received</button>
+      <a class="receive-stock-cancel-button" href="/view-purchase-order/<%= encodeURIComponent(poId) %>?status=<%= encodeURIComponent(status) %>&amp;payment=<%= encodeURIComponent(paymentStatus) %>&amp;step=<%= encodeURIComponent(progressStep) %>&amp;supplier=<%= encodeURIComponent(supplierName) %>&amp;email=<%= encodeURIComponent(supplierEmail) %>&amp;expected=<%= encodeURIComponent(expectedDate) %>&amp;total=<%= encodeURIComponent(totalAmount) %>&amp;paid=<%= encodeURIComponent(paidAmount) %>&amp;method=<%= encodeURIComponent(paymentMethod) %>">Cancel</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

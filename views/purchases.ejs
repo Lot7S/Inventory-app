@@ -1,0 +1,159 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "purchases" }) %>
+
+<main class="dashboard-page purchases-page">
+  <header class="purchases-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="purchases-page-heading">
+      <p class="dashboard-overline">Stock procurement</p>
+      <h1>Purchase Orders</h1>
+      <p class="purchases-page-description">Track supplier orders, incoming stock, and payments.</p>
+    </div>
+    <div class="purchases-page-actions">
+      <button class="purchases-export-button" type="button">
+        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        <span>Export</span>
+      </button>
+      <a class="purchases-new-button" href="/new-purchase-order">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>New Purchase Order</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="purchases-summary-grid" aria-label="Purchase orders by status">
+    <article class="purchases-summary-card is-selected"><span>All</span><strong>86</strong></article>
+    <article class="purchases-summary-card"><span>Drafts</span><strong>8</strong></article>
+    <article class="purchases-summary-card"><span>Sent</span><strong>14</strong></article>
+    <article class="purchases-summary-card"><span>Partially received</span><strong>6</strong></article>
+    <article class="purchases-summary-card"><span>Received</span><strong>53</strong></article>
+    <article class="purchases-summary-card"><span>Cancelled</span><strong>5</strong></article>
+  </section>
+
+  <section class="purchases-toolbar" aria-label="Search and filter purchase orders">
+    <label class="purchases-search-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="purchases-visually-hidden">Search purchase orders</span>
+      <input type="search" placeholder="Search by purchase order number or supplier">
+    </label>
+    <label class="purchases-filter-field">
+      <span class="purchases-visually-hidden">Filter by supplier</span>
+      <select aria-label="All suppliers">
+        <option value="all" selected>All suppliers</option>
+        <option>Supplier A</option>
+        <option>Supplier B</option>
+        <option>Supplier C</option>
+        <option>Supplier D</option>
+      </select>
+    </label>
+    <label class="purchases-filter-field">
+      <span class="purchases-visually-hidden">Filter by payment status</span>
+      <select aria-label="All payments">
+        <option value="all" selected>All payments</option>
+        <option>Paid</option>
+        <option>Partial</option>
+        <option>Unpaid</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="purchases-table-panel" aria-labelledby="purchases-table-title">
+    <div class="purchases-table-heading">
+      <div>
+        <h2 id="purchases-table-title">Recent purchase orders</h2>
+        <p>Newest purchase orders appear first.</p>
+      </div>
+      <span class="purchases-record-count">Showing 6 of 86 purchase orders</span>
+    </div>
+    <div class="purchases-table-wrap">
+      <table class="purchases-table">
+        <thead>
+          <tr>
+            <th scope="col">Purchase Order (PO)</th>
+            <th scope="col">Supplier</th>
+            <th scope="col">Ordered</th>
+            <th scope="col">Expected</th>
+            <th scope="col">Total</th>
+            <th scope="col">Payment Status</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="orders-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2038</strong></td>
+            <td data-label="Supplier">Supplier A</td>
+            <td data-label="Ordered">Dec 5, 2026</td>
+            <td data-label="Expected">Dec 9, 2026</td>
+            <td data-label="Total"><strong>₦480,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status partial">Partial</span></td>
+            <td data-label="Status"><span class="purchases-status partially-received">Partially received</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2038?status=Partially%20Received&amp;payment=Partial&amp;step=3&amp;supplier=Supplier%20A&amp;email=suppliera%40example.com&amp;expected=Dec%209%2C%202026&amp;total=480%2C000&amp;paid=240%2C000&amp;method=Bank%20transfer" aria-label="View purchase order PO-2038">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2037</strong></td>
+            <td data-label="Supplier">Supplier B</td>
+            <td data-label="Ordered">Dec 4, 2026</td>
+            <td data-label="Expected">Dec 8, 2026</td>
+            <td data-label="Total"><strong>₦165,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status unpaid">Unpaid</span></td>
+            <td data-label="Status"><span class="purchases-status sent">Sent</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2037?status=Sent&amp;payment=Unpaid&amp;step=2&amp;supplier=Supplier%20B&amp;email=supplierb%40example.com&amp;expected=Dec%208%2C%202026&amp;total=165%2C000&amp;paid=0&amp;method=Bank%20transfer" aria-label="View purchase order PO-2037">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2036</strong></td>
+            <td data-label="Supplier">Supplier C</td>
+            <td data-label="Ordered">Dec 3, 2026</td>
+            <td data-label="Expected">Dec 7, 2026</td>
+            <td data-label="Total"><strong>₦920,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status paid">Paid</span></td>
+            <td data-label="Status"><span class="purchases-status received">Received</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2036?status=Received&amp;payment=Paid&amp;step=4&amp;supplier=Supplier%20C&amp;email=supplierc%40example.com&amp;expected=Dec%207%2C%202026&amp;total=920%2C000&amp;paid=920%2C000&amp;method=Bank%20transfer" aria-label="View purchase order PO-2036">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2035</strong></td>
+            <td data-label="Supplier">Supplier A</td>
+            <td data-label="Ordered">Dec 2, 2026</td>
+            <td data-label="Expected">Dec 10, 2026</td>
+            <td data-label="Total"><strong>₦320,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status unpaid">Unpaid</span></td>
+            <td data-label="Status"><span class="purchases-status draft">Draft</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2035?status=Draft&amp;payment=Unpaid&amp;step=1&amp;supplier=Supplier%20A&amp;email=suppliera%40example.com&amp;expected=Dec%2010%2C%202026&amp;total=320%2C000&amp;paid=0&amp;method=Bank%20transfer" aria-label="View purchase order PO-2035">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2034</strong></td>
+            <td data-label="Supplier">Supplier D</td>
+            <td data-label="Ordered">Dec 1, 2026</td>
+            <td data-label="Expected">Dec 6, 2026</td>
+            <td data-label="Total"><strong>₦276,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status paid">Paid</span></td>
+            <td data-label="Status"><span class="purchases-status received">Received</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2034?status=Received&amp;payment=Paid&amp;step=4&amp;supplier=Supplier%20D&amp;email=supplierd%40example.com&amp;expected=Dec%206%2C%202026&amp;total=276%2C000&amp;paid=276%2C000&amp;method=Bank%20transfer" aria-label="View purchase order PO-2034">View</a></td>
+          </tr>
+          <tr>
+            <td data-label="Purchase Order (PO)"><strong class="purchases-order-number">#PO-2033</strong></td>
+            <td data-label="Supplier">Supplier B</td>
+            <td data-label="Ordered">Nov 30, 2026</td>
+            <td data-label="Expected">Dec 5, 2026</td>
+            <td data-label="Total"><strong>₦215,000</strong></td>
+            <td data-label="Payment Status"><span class="orders-payment-status unpaid">Unpaid</span></td>
+            <td data-label="Status"><span class="purchases-status cancelled">Cancelled</span></td>
+            <td data-label="Action"><a class="purchases-view-button" href="/view-purchase-order/PO-2033?status=Cancelled&amp;payment=Unpaid&amp;step=0&amp;supplier=Supplier%20B&amp;email=supplierb%40example.com&amp;expected=Dec%205%2C%202026&amp;total=215%2C000&amp;paid=0&amp;method=Bank%20transfer" aria-label="View purchase order PO-2033">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="purchases-table-footer">
+      <span>Showing 6 of 86 purchase orders</span>
+      <div class="inventory-pagination" aria-label="Purchase order table pages">
+        <button type="button" disabled aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <span class="inventory-current-page">1</span>
+        <button type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

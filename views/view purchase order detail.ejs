@@ -1,0 +1,117 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "purchases" }) %>
+
+<main class="dashboard-page order-detail-page purchase-order-detail-page" data-purchase-status="<%= status %>">
+  <header class="order-detail-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="order-detail-heading">
+      <a class="order-detail-back-link" href="/purchases">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Purchase Orders</span>
+      </a>
+      <h1>#<%= poId %></h1>
+      <div class="order-detail-badges">
+        <span class="order-detail-status-badge"><%= status %></span>
+        <span class="order-detail-payment-badge"><%= paymentStatus %></span>
+      </div>
+    </div>
+    <div class="order-detail-actions">
+      <button class="order-detail-cancel-button" type="button">Cancel PO</button>
+      <button class="order-detail-secondary-button" type="button">
+        <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print</span>
+      </button>
+      <a class="order-detail-primary-button purchase-detail-receive-link" href="/receive-stock/<%= encodeURIComponent(poId) %>?status=<%= encodeURIComponent(status) %>&amp;payment=<%= encodeURIComponent(paymentStatus) %>&amp;step=<%= encodeURIComponent(progressStep) %>&amp;supplier=<%= encodeURIComponent(supplierName) %>&amp;email=<%= encodeURIComponent(supplierEmail) %>&amp;expected=<%= encodeURIComponent(expectedDate) %>&amp;total=<%= encodeURIComponent(totalAmount) %>&amp;paid=<%= encodeURIComponent(paidAmount) %>&amp;method=<%= encodeURIComponent(paymentMethod) %>">Receive Stock</a>
+    </div>
+  </header>
+
+  <section class="order-detail-progress-card" aria-labelledby="purchase-progress-title">
+    <div class="order-detail-section-heading">
+      <div>
+        <h2 id="purchase-progress-title">Purchase order progress</h2>
+        <p>Follow this purchase from draft through completion.</p>
+      </div>
+      <span class="purchase-detail-cancelled-note">This purchase order was cancelled</span>
+    </div>
+    <div class="order-detail-timeline" data-progress-step="<%= progressStep %>" aria-label="Purchase order progress steps">
+      <div class="order-detail-step"><span class="order-detail-step-number">1</span><span>Draft</span></div>
+      <div class="order-detail-step"><span class="order-detail-step-number">2</span><span>Sent</span></div>
+      <div class="order-detail-step"><span class="order-detail-step-number">3</span><span>Receiving</span></div>
+      <div class="order-detail-step"><span class="order-detail-step-number">4</span><span>Complete</span></div>
+    </div>
+  </section>
+
+  <section class="order-detail-overview-grid" aria-label="Supplier and payment details">
+    <article class="order-detail-info-card">
+      <div class="order-detail-info-heading">
+        <span class="order-detail-info-icon customer-info-icon"><i class="fa-solid fa-truck" aria-hidden="true"></i></span>
+        <h2>Supplier</h2>
+      </div>
+      <strong class="order-detail-customer-name"><%= supplierName %></strong>
+      <div class="order-detail-info-lines">
+        <span><%= supplierEmail %></span>
+        <span>Expected delivery: <%= expectedDate %></span>
+      </div>
+    </article>
+    <article class="order-detail-info-card">
+      <div class="order-detail-info-heading">
+        <span class="order-detail-info-icon payment-info-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></span>
+        <h2>Payment</h2>
+      </div>
+      <span class="purchase-detail-paid-label">Paid to date</span>
+      <strong class="order-detail-payment-amount">₦<%= paidAmount %></strong>
+      <div class="order-detail-info-lines">
+        <span><%= paymentMethod %></span>
+        <span>Payment status: <%= paymentStatus %></span>
+      </div>
+      <button class="order-detail-record-payment" type="button">Record Payment</button>
+    </article>
+  </section>
+
+  <section class="order-detail-items-card" aria-labelledby="purchase-items-title">
+    <div class="order-detail-section-heading order-detail-items-heading">
+      <div>
+        <h2 id="purchase-items-title">Items in this purchase</h2>
+        <p>Ordered quantities and stock received from the supplier.</p>
+      </div>
+    </div>
+    <div class="order-detail-items-table-wrap">
+      <table class="order-detail-items-table purchase-detail-items-table">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Ordered</th>
+            <th scope="col">Received</th>
+            <th scope="col">Unit cost</th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Item"><span class="order-detail-product-name">Wireless Headphones</span><small>ELC-1024</small></td>
+            <td data-label="Ordered">10 units</td>
+            <td data-label="Received">5 of 10</td>
+            <td data-label="Unit cost">₦31,000</td>
+            <td data-label="Total"><strong>₦310,000</strong></td>
+          </tr>
+          <tr>
+            <td data-label="Item"><span class="order-detail-product-name">Wireless Mouse</span><small>ELC-1032</small></td>
+            <td data-label="Ordered">10 units</td>
+            <td data-label="Received">10 of 10</td>
+            <td data-label="Unit cost">₦17,000</td>
+            <td data-label="Total"><strong>₦170,000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="order-detail-totals purchase-detail-totals">
+      <div><span>Subtotal</span><strong>₦<%= totalAmount %></strong></div>
+      <div><span>Tax</span><strong>₦0</strong></div>
+      <div><span>Shipping</span><strong>₦0</strong></div>
+      <div class="order-detail-grand-total"><span>Total</span><strong>₦<%= totalAmount %></strong></div>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

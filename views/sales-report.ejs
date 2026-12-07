@@ -1,0 +1,68 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "reports" }) %>
+
+<main class="dashboard-page reports-page">
+  <header class="reports-page-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="reports-page-heading">
+      <a class="reports-back-link" href="/reports"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Reporting</span></a>
+      <h1>Sales Report</h1>
+      <p class="reports-page-description">Review revenue, payments, and your best-selling products.</p>
+    </div>
+    <a class="reports-export-button" href="/export?report=sales"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Export</span></a>
+  </header>
+
+  <nav class="reports-tabs" aria-label="Report pages">
+    <a href="/reports">Overview</a><a class="is-current" href="/sales-report" aria-current="page">Sales Report</a><a href="/stock-report">Stock Report</a>
+  </nav>
+
+  <div class="reports-period-strip"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Reporting period: Last 30 days</span><span>Nov 7 – Dec 6, 2026</span></div>
+
+  <section class="reports-summary-grid sales-summary-grid" aria-label="Sales report metrics">
+    <article class="reports-summary-card"><span>Gross sales</span><strong>₦1,284,500</strong><small>248 orders</small></article>
+    <article class="reports-summary-card"><span>Payments received</span><strong>₦1,105,000</strong><small>Paid and partial</small></article>
+    <article class="reports-summary-card"><span>Outstanding</span><strong>₦179,500</strong><small>Pending customer payments</small></article>
+    <article class="reports-summary-card"><span>Average order value</span><strong>₦5,179</strong><small>Per order</small></article>
+  </section>
+
+  <section class="reports-panel sales-report-chart-panel">
+    <div class="reports-panel-heading"><div><p class="dashboard-overline">Revenue trend</p><h2>Sales over time</h2><p>Monthly sales totals</p></div><span class="reports-period-label">Last 6 months</span></div>
+    <div class="reports-chart-legend"><span><i></i>Sales revenue</span></div>
+    <div class="reports-column-chart" role="img" aria-label="Monthly sales revenue from July to December">
+      <div><i style="height: 42%"></i><span>Jul</span><small>₦740k</small></div>
+      <div><i style="height: 55%"></i><span>Aug</span><small>₦920k</small></div>
+      <div><i style="height: 48%"></i><span>Sep</span><small>₦810k</small></div>
+      <div><i style="height: 68%"></i><span>Oct</span><small>₦1.14m</small></div>
+      <div><i style="height: 81%"></i><span>Nov</span><small>₦1.32m</small></div>
+      <div><i style="height: 100%"></i><span>Dec</span><small>₦1.59m</small></div>
+    </div>
+  </section>
+
+  <section class="reports-panel sales-payment-panel" aria-labelledby="payment-breakdown-title">
+    <div class="reports-panel-heading"><div><p class="dashboard-overline">Collections</p><h2 id="payment-breakdown-title">Payment breakdown</h2><p>Payment status across recorded sales</p></div></div>
+    <div class="sales-payment-summary"><strong>₦1,284,500</strong><span>Total order value</span></div>
+    <div class="sales-payment-bar" role="img" aria-label="86 percent paid, 9 percent partial, 5 percent unpaid"><i class="payment-paid-segment"></i><i class="payment-partial-segment"></i><i class="payment-unpaid-segment"></i></div>
+    <div class="sales-payment-legend">
+      <div><span><i class="payment-paid-dot"></i>Paid</span><strong>₦1,105,000</strong></div>
+      <div><span><i class="payment-partial-dot"></i>Partial</span><strong>₦115,000</strong></div>
+      <div><span><i class="payment-unpaid-dot"></i>Unpaid</span><strong>₦64,500</strong></div>
+    </div>
+  </section>
+
+  <section class="reports-panel reports-table-panel" aria-labelledby="top-products-title">
+    <div class="reports-panel-heading"><div><p class="dashboard-overline">Products</p><h2 id="top-products-title">Top-selling products</h2><p>Products with the highest sales value</p></div></div>
+    <div class="reports-table-wrap">
+      <table class="reports-table">
+        <thead><tr><th>Product</th><th>Units sold</th><th>Orders</th><th>Sales</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Wireless Headphones</strong><small>ELC-1024</small></td><td>38</td><td>34</td><td><strong>₦1,710,000</strong></td></tr>
+          <tr><td><strong>Wireless Mouse</strong><small>ELC-1032</small></td><td>31</td><td>28</td><td><strong>₦585,900</strong></td></tr>
+          <tr><td><strong>Golden Rice, 5 kg</strong><small>GRC-2041</small></td><td>27</td><td>22</td><td><strong>₦337,500</strong></td></tr>
+          <tr><td><strong>Olive Oil, 1 L</strong><small>GRC-2088</small></td><td>19</td><td>17</td><td><strong>₦186,200</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

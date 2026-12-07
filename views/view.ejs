@@ -1,0 +1,64 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "inventory" }) %>
+
+<main class="dashboard-page item-view-page" data-product-id="<%= productId %>">
+  <header class="item-view-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="item-view-title-group">
+      <a class="item-view-back-link" href="/inventory">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <div class="item-view-title-line">
+        <h1>Wireless Headphones</h1>
+        <span class="item-view-stock-status">In stock</span>
+      </div>
+    </div>
+    <div class="item-view-actions">
+      <button class="item-view-edit-button" type="button">
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+        <span>Edit</span>
+      </button>
+      <a class="item-view-adjust-button" href="/adjuststock/<%= productId %>">
+        <span>Adjust stock</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="item-view-details-card" aria-label="Wireless Headphones details">
+    <div class="item-view-details-grid">
+      <article class="item-view-detail"><span>On hand</span><strong>42 <small>units</small></strong></article>
+      <article class="item-view-detail"><span>SKU</span><strong>ELC-1024</strong></article>
+      <article class="item-view-detail"><span>Category</span><strong>Electronics</strong></article>
+      <article class="item-view-detail"><span>Supplier</span><strong>Supplier A</strong></article>
+      <article class="item-view-detail"><span>Location</span><strong>Main store</strong></article>
+      <article class="item-view-detail"><span>Reorder level</span><strong>10 <small>units</small></strong></article>
+      <article class="item-view-detail"><span>Cost price</span><strong>₦32,000</strong></article>
+      <article class="item-view-detail"><span>Selling price</span><strong>₦45,000</strong></article>
+    </div>
+  </section>
+
+  <section class="item-view-history-card" aria-labelledby="item-view-history-title">
+    <div class="item-view-history-heading">
+      <div>
+        <h2 id="item-view-history-title">Stock history</h2>
+        <p>Recent changes to this item’s stock.</p>
+      </div>
+    </div>
+    <div class="item-view-history-table-wrap">
+      <table class="item-view-history-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Change</th><th scope="col">Balance</th><th scope="col">By</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Date">Dec 1, 2026</td><td data-label="Type"><span class="item-view-history-type sale">Sale</span></td><td data-label="Change" class="item-view-change negative">−3 units</td><td data-label="Balance">42 units</td><td data-label="By">Anna Banner</td></tr>
+          <tr><td data-label="Date">Nov 27, 2026</td><td data-label="Type"><span class="item-view-history-type received">Purchase received</span></td><td data-label="Change" class="item-view-change positive">+18 units</td><td data-label="Balance">45 units</td><td data-label="By">Staff A</td></tr>
+          <tr><td data-label="Date">Nov 24, 2026</td><td data-label="Type"><span class="item-view-history-type sale">Sale</span></td><td data-label="Change" class="item-view-change negative">−3 units</td><td data-label="Balance">27 units</td><td data-label="By">Anna Banner</td></tr>
+          <tr><td data-label="Date">Nov 15, 2026</td><td data-label="Type"><span class="item-view-history-type opening">Opening stock</span></td><td data-label="Change" class="item-view-change positive">+30 units</td><td data-label="Balance">30 units</td><td data-label="By">Anna Banner</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

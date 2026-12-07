@@ -1,0 +1,124 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page categories-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/categories-suppliers" aria-current="page">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content categories-content" aria-labelledby="categories-page-title">
+      <div class="settings-content-heading categories-page-heading">
+        <div>
+          <h2 id="categories-page-title">Categories and Suppliers</h2>
+          <p>Group your items and track where they come from.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-tags"></i>
+        </span>
+      </div>
+
+      <section class="catalog-list-section" aria-labelledby="categories-list-title">
+        <div class="catalog-list-heading">
+          <h3 id="categories-list-title">Categories</h3>
+          <button class="catalog-add-button" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Category</span>
+          </button>
+        </div>
+
+        <div class="catalog-rows" role="list" aria-label="Product categories">
+          <div class="catalog-row category-row" role="listitem">
+            <span class="catalog-item-name">Electronics</span>
+            <div class="catalog-row-actions">
+              <button class="catalog-action-button" type="button">Rename</button>
+              <button class="catalog-action-button catalog-delete-button" type="button">Delete</button>
+            </div>
+          </div>
+          <div class="catalog-row category-row" role="listitem">
+            <span class="catalog-item-name">Groceries</span>
+            <div class="catalog-row-actions">
+              <button class="catalog-action-button" type="button">Rename</button>
+              <button class="catalog-action-button catalog-delete-button" type="button">Delete</button>
+            </div>
+          </div>
+          <div class="catalog-row category-row" role="listitem">
+            <span class="catalog-item-name">Stationery</span>
+            <div class="catalog-row-actions">
+              <button class="catalog-action-button" type="button">Rename</button>
+              <button class="catalog-action-button catalog-delete-button" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-list-section suppliers-section" aria-labelledby="suppliers-list-title">
+        <div class="catalog-list-heading">
+          <h3 id="suppliers-list-title">Suppliers</h3>
+          <button class="catalog-add-button" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Supplier</span>
+          </button>
+        </div>
+
+        <div class="catalog-rows" role="list" aria-label="Suppliers">
+          <div class="catalog-row supplier-row" role="listitem">
+            <div class="catalog-supplier-details">
+              <span class="catalog-item-name">Supplier A</span>
+              <span class="catalog-item-email">supplier.a@example.com</span>
+            </div>
+            <button class="catalog-action-button" type="button">Edit</button>
+          </div>
+          <div class="catalog-row supplier-row" role="listitem">
+            <div class="catalog-supplier-details">
+              <span class="catalog-item-name">Supplier B</span>
+              <span class="catalog-item-email">supplier.b@example.com</span>
+            </div>
+            <button class="catalog-action-button" type="button">Edit</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

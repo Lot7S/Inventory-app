@@ -1,0 +1,134 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/business" aria-current="page">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content" aria-labelledby="business-settings-title">
+      <div class="settings-content-heading">
+        <div>
+          <h2 id="business-settings-title">Business</h2>
+          <p>Used on reports, receipts, and stock alerts.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-shop"></i>
+        </span>
+      </div>
+
+      <form class="business-settings-form">
+        <div class="business-fields-grid">
+          <div class="settings-field">
+            <label for="business-name">Business Name</label>
+            <input id="business-name" name="businessName" type="text" placeholder="My Store" autocomplete="organization" />
+          </div>
+
+          <div class="settings-field">
+            <label for="business-currency">Currency</label>
+            <select id="business-currency" name="currency">
+              <option value="NGN" selected>NGN — Nigerian naira</option>
+              <option value="USD">USD — US dollar</option>
+              <option value="GBP">GBP — British pound</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GHS">GHS — Ghanaian cedi</option>
+              <option value="KES">KES — Kenyan shilling</option>
+            </select>
+          </div>
+
+          <div class="settings-field">
+            <label for="tax-rate">Tax Rate <span>(%)</span></label>
+            <div class="settings-input-suffix">
+              <input id="tax-rate" name="taxRate" type="number" min="0" max="100" step="0.01" placeholder="7.5" inputmode="decimal" />
+              <span aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="settings-field">
+            <label for="business-timezone">Time zone</label>
+            <select id="business-timezone" name="timezone">
+              <option value="Africa/Lagos" selected>(UTC+01:00) Lagos</option>
+              <option value="UTC">(UTC+00:00) Coordinated Universal Time</option>
+              <option value="Europe/London">(UTC+00:00) London</option>
+              <option value="Africa/Accra">(UTC+00:00) Accra</option>
+              <option value="Europe/Paris">(UTC+01:00) Paris</option>
+              <option value="Africa/Cairo">(UTC+02:00) Cairo</option>
+              <option value="Africa/Johannesburg">(UTC+02:00) Johannesburg</option>
+              <option value="Asia/Dubai">(UTC+04:00) Dubai</option>
+              <option value="Asia/Kolkata">(UTC+05:30) Kolkata</option>
+              <option value="Asia/Singapore">(UTC+08:00) Singapore</option>
+              <option value="America/New_York">(UTC-05:00) New York</option>
+              <option value="America/Los_Angeles">(UTC-08:00) Los Angeles</option>
+            </select>
+          </div>
+
+          <div class="settings-field">
+            <label for="low-stock-threshold">Low stock threshold</label>
+            <input id="low-stock-threshold" name="lowStockThreshold" type="number" min="0" step="1" value="5" inputmode="numeric" />
+            <small>Get a reminder when an item reaches this quantity.</small>
+          </div>
+
+          <div class="settings-field">
+            <label for="default-unit">Default units</label>
+            <select id="default-unit" name="defaultUnit">
+              <option value="pieces" selected>Pieces</option>
+              <option value="units">Units</option>
+              <option value="items">Items</option>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="litres">Litres (L)</option>
+              <option value="boxes">Boxes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-form-actions">
+          <button class="settings-save-button" type="button">Save changes</button>
+          <button class="settings-cancel-button" type="reset">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
+

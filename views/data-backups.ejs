@@ -1,0 +1,108 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page data-backups-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/data-backups" aria-current="page">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link" href="/team-roles">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content data-backups-content" aria-labelledby="data-backups-title">
+      <div class="settings-content-heading">
+        <div>
+          <h2 id="data-backups-title">Data &amp; Backups</h2>
+          <p>Move your inventory in and out, and keep it safe.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-database"></i>
+        </span>
+      </div>
+
+      <div class="data-backups-list">
+        <section class="data-backup-row" aria-labelledby="export-products-title">
+          <div class="data-backup-copy">
+            <h3 id="export-products-title">Export products</h3>
+            <p>Download all items as a CSV file.</p>
+          </div>
+          <button class="data-outline-button" type="button">Export CSV</button>
+        </section>
+
+        <section class="data-backup-row" aria-labelledby="import-products-title">
+          <div class="data-backup-copy">
+            <h3 id="import-products-title">Import products</h3>
+            <p>Upload a CSV to add items in bulk.</p>
+          </div>
+          <div class="data-file-control">
+            <input class="data-file-input" id="products-csv" name="productsCsv" type="file" accept=".csv,text/csv" />
+            <label class="data-outline-button" for="products-csv">Choose file</label>
+          </div>
+        </section>
+
+        <section class="data-backup-row" aria-labelledby="create-backup-title">
+          <div class="data-backup-copy">
+            <h3 id="create-backup-title">Backup</h3>
+            <p>Last backup not yet created.</p>
+          </div>
+          <button class="data-backup-primary-button" type="button">Backup now</button>
+        </section>
+
+        <section class="data-backup-row" aria-labelledby="restore-backup-title">
+          <div class="data-backup-copy">
+            <h3 id="restore-backup-title">Restore</h3>
+            <p>Replace current data with the backup.</p>
+          </div>
+          <button class="data-outline-button" type="button">Restore backup</button>
+        </section>
+
+        <section class="data-backup-row data-reset-row" aria-labelledby="reset-data-title">
+          <div class="data-backup-copy">
+            <h3 id="reset-data-title">Reset all data</h3>
+            <p>Delete every item, category, and supplier.</p>
+          </div>
+          <button class="data-reset-button" type="button">Reset data</button>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

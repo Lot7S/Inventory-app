@@ -1,0 +1,121 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "inventory" }) %>
+
+<main class="dashboard-page item-entry-page">
+  <header class="item-entry-header">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <a class="item-entry-back-link" href="/inventory">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <h1>Add Item</h1>
+      <p>Create a new product in your inventory.</p>
+    </div>
+  </header>
+
+  <section class="item-entry-card" aria-labelledby="item-form-title">
+    <div class="item-entry-card-heading">
+      <h2 id="item-form-title">Item details</h2>
+      <p>Enter the product information and stock levels.</p>
+    </div>
+
+    <form class="item-entry-form">
+      <div class="item-entry-fields">
+        <div class="item-entry-field">
+          <label for="item-name">Item name</label>
+          <input id="item-name" name="itemName" type="text" placeholder="Wireless Headphones" autocomplete="off" />
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-sku">SKU</label>
+          <input id="item-sku" name="sku" type="text" placeholder="ELC-1024" autocomplete="off" />
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-category">Category</label>
+          <select id="item-category" name="category">
+            <option value="electronics" selected>Electronics</option>
+            <option value="groceries">Groceries</option>
+            <option value="stationery">Stationery</option>
+          </select>
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-supplier">Supplier</label>
+          <select id="item-supplier" name="supplier">
+            <option value="" selected>Select a supplier</option>
+            <option value="supplier-a">Supplier A</option>
+            <option value="supplier-b">Supplier B</option>
+            <option value="supplier-c">Supplier C</option>
+          </select>
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-units">Units</label>
+          <select id="item-units" name="units">
+            <option value="pieces" selected>Pieces</option>
+            <option value="units">Units</option>
+            <option value="items">Items</option>
+            <option value="kg">Kilograms (kg)</option>
+            <option value="grams">Grams (g)</option>
+            <option value="litres">Litres (L)</option>
+            <option value="metres">Metres (m)</option>
+            <option value="boxes">Boxes</option>
+            <option value="packs">Packs</option>
+          </select>
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-location">Location</label>
+          <select id="item-location" name="location">
+            <option value="main-store" selected>Main store</option>
+            <option value="warehouse">Warehouse</option>
+            <option value="branch-two">Branch 2</option>
+          </select>
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-quantity">Quantity in stock</label>
+          <input id="item-quantity" name="quantity" type="number" min="0" step="1" placeholder="0" inputmode="numeric" />
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-reorder-level">Reorder level</label>
+          <input id="item-reorder-level" name="reorderLevel" type="number" min="0" step="1" placeholder="10" inputmode="numeric" />
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-cost-price">Cost price</label>
+          <div class="item-price-control">
+            <span aria-hidden="true">₦</span>
+            <input id="item-cost-price" name="costPrice" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="item-entry-field">
+          <label for="item-selling-price">Selling price</label>
+          <div class="item-price-control">
+            <span aria-hidden="true">₦</span>
+            <input id="item-selling-price" name="sellingPrice" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="item-entry-field item-description-field">
+          <label for="item-description">Description <span>(optional)</span></label>
+          <textarea id="item-description" name="description" rows="4" placeholder="Add details about this product..."></textarea>
+        </div>
+      </div>
+
+      <div class="item-entry-actions">
+        <button class="item-save-button" type="button">Save Item</button>
+        <button class="item-save-more-button" type="button">Save and Add Another</button>
+        <a class="item-cancel-button" href="/inventory">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

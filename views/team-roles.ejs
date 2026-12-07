@@ -1,0 +1,125 @@
+<%- include("partials/header") %>
+<%- include("partials/sidebar", { activePage: "settings" }) %>
+
+<main class="settings-page team-roles-page">
+  <header class="settings-topbar">
+    <label class="dashboard-mobile-menu" for="sidebar-toggle" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+    <div>
+      <p class="settings-overline">Manage your workspace</p>
+      <h1>Settings</h1>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation-panel" aria-label="Settings sections">
+      <p class="settings-navigation-heading">Preferences</p>
+      <nav class="settings-navigation">
+        <a class="settings-navigation-link" href="/profile">
+          <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+        </a>
+        <a class="settings-navigation-link" href="/business">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i><span>Business</span>
+        </a>
+        <a class="settings-navigation-link" href="/inventory-defaults">
+          <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Inventory defaults</span>
+        </a>
+        <a class="settings-navigation-link" href="/categories-suppliers">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Categories &amp; suppliers</span>
+        </a>
+        <a class="settings-navigation-link" href="/notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+        </a>
+        <a class="settings-navigation-link" href="/data-backups">
+          <i class="fa-solid fa-database" aria-hidden="true"></i><span>Data &amp; backups</span>
+        </a>
+        <a class="settings-navigation-link is-active" href="/team-roles" aria-current="page">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Team &amp; roles</span>
+        </a>
+        <a class="settings-navigation-link" href="/security">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span>
+        </a>
+        <a class="settings-navigation-link" href="/appearance">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="settings-content team-roles-content" aria-labelledby="team-roles-title">
+      <div class="settings-content-heading">
+        <div>
+          <h2 id="team-roles-title">Team and Roles</h2>
+          <p>Invite people and control what they can do.</p>
+        </div>
+        <span class="settings-heading-icon" aria-hidden="true">
+          <i class="fa-solid fa-user-group"></i>
+        </span>
+      </div>
+
+      <form class="team-invite-form">
+        <div class="settings-field team-email-field">
+          <label for="invite-email">Invite by email</label>
+          <input id="invite-email" name="email" type="email" placeholder="name@email.com" autocomplete="email" />
+        </div>
+        <div class="settings-field team-role-field">
+          <label for="invite-role">Role</label>
+          <select id="invite-role" name="role">
+            <option value="staff" selected>Staff</option>
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="viewer">View-only</option>
+          </select>
+        </div>
+        <button class="team-invite-button" type="button">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          <span>Send invite</span>
+        </button>
+      </form>
+
+      <div class="team-members-heading">
+        <h3>Team members</h3>
+        <span>3 people</span>
+      </div>
+
+      <div class="team-member-list" role="list" aria-label="Team members">
+        <article class="team-member-row" role="listitem">
+          <div class="team-member-identity">
+            <strong>Hulk Banner <span class="team-you-label">You</span></strong>
+            <span>hulk.banner@example.com</span>
+          </div>
+          <div class="team-member-controls">
+            <span class="team-role-badge team-admin-badge">Admin</span>
+          </div>
+        </article>
+
+        <article class="team-member-row" role="listitem">
+          <div class="team-member-identity">
+            <strong>Staff Member</strong>
+            <span>staff@example.com</span>
+            <small>Can add and edit items.</small>
+          </div>
+          <div class="team-member-controls">
+            <span class="team-role-badge team-staff-badge">Staff</span>
+            <button class="team-remove-button" type="button">Remove</button>
+          </div>
+        </article>
+
+        <article class="team-member-row" role="listitem">
+          <div class="team-member-identity">
+            <strong>Stock Viewer</strong>
+            <span>viewer@example.com</span>
+            <small>Can only view stock.</small>
+          </div>
+          <div class="team-member-controls">
+            <span class="team-role-badge team-viewer-badge">View-only</span>
+            <button class="team-remove-button" type="button">Remove</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
+
