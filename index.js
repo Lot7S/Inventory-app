@@ -8,6 +8,8 @@ import passport from "passport";
 import { Strategy } from "passport-local";
 import session from "express-session";
 import GoogleStrategy from "passport-google-oauth2";
+import multer from "multer";
+import { v2 as cloudinary } from "cloudinary";
 
 env.config();
 const app = express();
@@ -42,6 +44,29 @@ app.use(express.static("public"));
 app.use(passport.initialize());
 app.use(passport.session());
 
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+const upload = multer({
+  storage: multer.memoryStorage(), // hold in memory, not on disk
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith("image/")),
+});
+
+function uploadToCloudinary(buffer) {
+  return new Promise((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream({ folder: "avatars" }, (err, result) => {
+        if (err) reject(err);
+        else resolve(result);
+      })
+      .end(buffer);
+  });
+}
+
 app.get("/", (req, res) => {
   res.render("landingpage.ejs");
 });
@@ -57,7 +82,7 @@ app.get("/register", (req, res) => {
 app.get("/dashboard", (req, res) => {
   console.log(req.user);
   if (req.isAuthenticated()) {
-    res.render("dashboard.ejs");
+    res.render("dashboard.ejs", { user: req.user });
   } else {
     res.redirect("/login");
   }
@@ -65,7 +90,7 @@ app.get("/dashboard", (req, res) => {
 
 app.get("/profile", (req, res) => {
   if (req.isAuthenticated()) {
-    res.render("profile.ejs");
+    res.render("profile.ejs", { user: req.user });
   } else {
     res.redirect("/login");
   }
@@ -235,7 +260,9 @@ app.get("/new-purchase-order", (req, res) => {
 app.get("/support", (req, res) => {
   if (req.isAuthenticated()) {
     const supportTabs = ["help", "tickets", "contact"];
-    const activeTab = supportTabs.includes(req.query.tab) ? req.query.tab : "help";
+    const activeTab = supportTabs.includes(req.query.tab)
+      ? req.query.tab
+      : "help";
     res.render("support.ejs", { activePage: "support", activeTab });
   } else {
     res.redirect("/login");
@@ -328,6 +355,40 @@ app.get("/logout", (req, res) => {
 //     failureRedirect: "/login",
 //   }),
 // );
+
+app.post("/upload", upload.single("photo"), async (req, res) => {
+  if (req.isAuthenticated()) {
+    if (req.file) {
+      try {
+        const result = await uploadToCloudinary(req.file.buffer);
+        console.log(result.secure_url);
+        const uploadImage_url = await pool.query(
+          "UPDATE users SET image_url=$1 WHERE id=$2 RETURNING *",
+          [result.secure_url, req.user.id],
+        );
+        //req.user = uploadImage_url.rows[0];
+        res.redirect("/profile");
+        console.log(req.user);
+      } catch (err) {
+        console.error("failed to upload:", err);
+        res.status(500).send("upload failed please try again");
+      }
+    } else {
+      res.status(400).send("please choose an image (max 5 MB).");
+    }
+    const uploadUsername = await pool.query(
+      "UPDATE users SET username=$1 WHERE id=$2 RETURNING *",
+      [req.body.profileName, req.user.id],
+    );
+    const uploadEmail = await pool.query(
+      "UPDATE users SET new_email=$1 WHERE id=$2 RETURNING *",
+      [req.body.profileEmail, req.user.id],
+    );
+    console.log(req.body.profileName);
+  } else {
+    res.redirect("/logIn");
+  }
+});
 
 app.post("/login", (req, res, next) => {
   passport.authenticate("local", (err, user, info) => {
@@ -446,14 +507,18 @@ passport.use(
 );
 
 passport.serializeUser((user, cb) => {
-  cb(null, user);
+  cb(null, user.id);
 });
 
-passport.deserializeUser((user, cb) => {
-  cb(null, user);
+passport.deserializeUser(async (id, cb) => {
+  try {
+    const result = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
+    cb(null, result.rows[0]);
+  } catch (err) {
+    cb(err);
+  }
 });
 
 app.listen(port, () => {
   console.log(`app is listening at port ${port}`);
 });
-

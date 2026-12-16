@@ -57,9 +57,10 @@
         </span>
       </div>
 
-      <form class="profile-form" id="profile-form">
+      <form class="profile-form" id="profile-form" action="/upload" method="POST" enctype="multipart/form-data">
         <section class="profile-photo-section" aria-label="Profile photo">
-          <div class="profile-avatar" role="img" aria-label="Default illustrated profile avatar">
+          <% if (!user.image_url) { %>
+          <div class="profile-avatar" id="avatar-default" role="img" aria-label="Default illustrated profile avatar">
             <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
               <circle cx="40" cy="40" r="40" fill="#F4E3E8" />
               <path d="M8 80c2-17 14-27 32-27s30 10 32 27" fill="#B5B9F0" />
@@ -72,11 +73,16 @@
               <path d="M36 45c2 2 6 2 8 0" fill="none" stroke="#A75D58" stroke-linecap="round" stroke-width="2" />
             </svg>
           </div>
+          <% } %>
+          <%# } else { %>
           <div class="profile-photo-copy">
+            <% if (user.image_url) { %>
+            <img class="profile-avatar" id="avatar-preview" src="<%= user.image_url %>" alt="Your profile photo">
+            <% } %>
             <strong>Profile photo</strong>
             <p>Choose a photo that helps your team recognize you.</p>
             <div class="profile-photo-actions">
-              <input class="profile-photo-input" id="profile-photo" name="profilePhoto" type="file" accept="image/*" />
+              <input class="profile-photo-input" id="profile-photo" name="photo" type="file" accept="image/*" />
               <label class="profile-photo-button" for="profile-photo">
                 <i class="fa-solid fa-camera" aria-hidden="true"></i>
                 <span>Change photo</span>
@@ -89,15 +95,15 @@
         <div class="profile-fields-grid">
           <div class="settings-field">
             <label for="profile-name">Name</label>
-            <input id="profile-name" name="name" type="text" placeholder="Hulk Banner" autocomplete="name" />
+            <input id="profile-name" name="profileName" type="text" value="<%= user.username || '' %>" placeholder="<%= user.username || 'e.g Hulk Banner' %>" autocomplete="name" />
           </div>
           <div class="settings-field">
             <label for="profile-email">Email</label>
-            <input id="profile-email" name="email" type="email" placeholder="hulk.banner@example.com" autocomplete="email" />
+            <input id="profile-email" name="profileEmail" type="email" value="<%= user.new_email || user.email || '' %>" placeholder="<%= user.email || 'hulk.banner@example.com' %>" autocomplete="email" />
           </div>
         </div>
         <div class="settings-form-actions profile-save-actions">
-          <button class="settings-save-button" type="button" form="profile-form">Save changes</button>
+          <button class="settings-save-button" type="submit" form="profile-form">Save changes</button>
           <button class="settings-cancel-button" type="reset" form="profile-form">Cancel</button>
         </div>
       </form>
@@ -130,11 +136,59 @@
           <h3 id="profile-delete-title">Delete account</h3>
           <p>Removes your account data permanently.</p>
         </div>
-        <button class="profile-delete-button" type="button">Delete account</button>
+        <button class="profile-delete-button" type="button" onclick="window.location.href='/delete'">Delete account</button>
       </section>
     </section>
   </div>
 </main>
+<script>
+  const input = document.getElementById("profile-photo");
+  const preview = document.getElementById("avatar-preview");
+  const defaultAvatar = document.getElementById("avatar-default");
+  const form = document.getElementById("profile-form");
+
+  const originalSrc = preview ? preview.getAttribute("src") : null;
+  const originalSvg = defaultAvatar ? defaultAvatar.querySelector("svg") : null;
+  let tempUrl = null;
+  let tempImg = null;
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+      input.value = "";
+      return;
+    }
+
+    if (tempUrl) URL.revokeObjectURL(tempUrl);
+    tempUrl = URL.createObjectURL(file);
+
+    if (preview) {
+      preview.src = tempUrl;
+    } else if (defaultAvatar) {
+      if (!tempImg) {
+        tempImg = document.createElement("img");
+        tempImg.alt = "Your profile photo";
+        if (originalSvg) originalSvg.remove();
+        defaultAvatar.appendChild(tempImg);
+      }
+      tempImg.src = tempUrl;
+    }
+  });
+
+  form.addEventListener("reset", () => {
+    if (tempUrl) {
+      URL.revokeObjectURL(tempUrl);
+      tempUrl = null;
+    }
+    if (preview && originalSrc) {
+      preview.src = originalSrc;
+    } else if (defaultAvatar && tempImg) {
+      tempImg.remove();
+      tempImg = null;
+      if (originalSvg) defaultAvatar.appendChild(originalSvg);
+    }
+  });
+</script>
 
 <%- include("partials/footer") %>
-

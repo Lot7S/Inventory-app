@@ -15,40 +15,53 @@
   </a>
 
   <section class="sidebar-profile" aria-label="Signed-in profile">
-    <div
-      class="sidebar-avatar"
-      role="img"
-      aria-label="Default cartoon profile avatar"
-    >
-      <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-        <circle cx="40" cy="40" r="40" fill="#F4E3E8" />
-        <path d="M9 80c2-17 13-27 31-27s29 10 31 27" fill="#B5B9F0" />
-        <path d="M33 45h14v14H33z" fill="#D99970" />
-        <ellipse cx="40" cy="34" rx="16" ry="19" fill="#E9B18D" />
-        <path
-          d="M24 33c-1-16 7-24 18-24 12 0 19 9 17 24l-4-4-2-9c-8 5-16 6-26 5l-1 8z"
-          fill="#33282B"
-        />
-        <path
-          d="M30 33c2 1 4 1 6 0m8 0c2 1 4 1 6 0"
-          fill="none"
-          stroke="#33282B"
-          stroke-linecap="round"
-          stroke-width="2"
-        />
-        <circle cx="35" cy="37" r="1.5" fill="#33282B" />
-        <circle cx="46" cy="37" r="1.5" fill="#33282B" />
-        <path
-          d="M36 45c2 2 6 2 8 0"
-          fill="none"
-          stroke="#A75D58"
-          stroke-linecap="round"
-          stroke-width="2"
-        />
-      </svg>
+    <div class="sidebar-avatar-control">
+      <% if (!user.image_url) { %>
+      <div
+        class="sidebar-avatar"
+        role="img"
+        aria-label="Default cartoon profile avatar"
+      >
+        <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+          <circle cx="40" cy="40" r="40" fill="#F4E3E8" />
+          <path d="M9 80c2-17 13-27 31-27s29 10 31 27" fill="#B5B9F0" />
+          <path d="M33 45h14v14H33z" fill="#D99970" />
+          <ellipse cx="40" cy="34" rx="16" ry="19" fill="#E9B18D" />
+          <path
+            d="M24 33c-1-16 7-24 18-24 12 0 19 9 17 24l-4-4-2-9c-8 5-16 6-26 5l-1 8z"
+            fill="#33282B"
+          />
+          <path
+            d="M30 33c2 1 4 1 6 0m8 0c2 1 4 1 6 0"
+            fill="none"
+            stroke="#33282B"
+            stroke-linecap="round"
+            stroke-width="2"
+          />
+          <circle cx="35" cy="37" r="1.5" fill="#33282B" />
+          <circle cx="46" cy="37" r="1.5" fill="#33282B" />
+          <path
+            d="M36 45c2 2 6 2 8 0"
+            fill="none"
+            stroke="#A75D58"
+            stroke-linecap="round"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+      <% } %>
+       <% if (user.image_url) { %>
+            <img class="sidebar-avatar" src="<%= user.image_url %>" alt="Your profile photo">
+            <% } %>
+      <a class="sidebar-avatar-edit" href="/profile" aria-label="Edit profile photo" title="Edit profile photo">
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+      </a>
     </div>
-    <span class="sidebar-profile-name">Hulk Banner</span>
-    <span class="sidebar-profile-email">hulk.banner@example.com</span>
+    <a class="sidebar-profile-name" href="/profile" aria-label="Edit profile name and email" title="Edit profile name and email">
+      <span><%= user.username || "enter your name" %></span>
+      <i class="fa-solid fa-pen" aria-hidden="true"></i>
+    </a>
+    <span class="sidebar-profile-email"><%= user.new_email || user.email || "enter email" %></span>
   </section>
 
   <nav class="sidebar-navigation" aria-label="Dashboard navigation">
